@@ -41,6 +41,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
@@ -119,6 +120,8 @@ fun ComprendreMonChienApp() {
 
     var indexQuestion by remember { mutableStateOf(0) }
     var montrerLettre by remember { mutableStateOf(false) }
+    // Demande d'avis Google Play, proposée après l'affichage d'un nouveau bilan
+    var proposerAvis by remember { mutableStateOf(false) }
     var lettreVue by remember { mutableStateOf(false) }
     var screen by remember { mutableStateOf<AppScreen>(AppScreen.Accueil) }
     var hasSavedProgress by remember { mutableStateOf(false) }
@@ -481,6 +484,7 @@ Enviado desde la aplicación ${strAppName()}
                             val analyseFinale = QuestionnaireEngine.calculerResultat(questions, reponsesTexte, reponsesChoix)
                             val nomFinal = reponsesTexte["nom_chien"].orEmpty()
                             scope.launch { HistoriqueManager.sauvegarderBilan(context, nomFinal, analyseFinale) }
+                            proposerAvis = true
                             screen = AppScreen.Resultat
                             saveState()
                         }
@@ -488,6 +492,15 @@ Enviado desde la aplicación ${strAppName()}
                 }
 
                 AppScreen.Resultat -> {
+                    // Laisse le temps de lire le bilan avant de proposer de noter l'appli
+                    LaunchedEffect(proposerAvis) {
+                        if (proposerAvis) {
+                            delay(20_000)
+                            proposerAvis = false
+                            AvisPlayStore.demanderSiPossible(context)
+                        }
+                    }
+
                     val analyse = QuestionnaireEngine.calculerResultat(
                         questions, reponsesTexte, reponsesChoix
                     )
