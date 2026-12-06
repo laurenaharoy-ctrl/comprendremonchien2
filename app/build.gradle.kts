@@ -14,8 +14,8 @@ android {
         applicationId = "com.laurena.comprendremonchien"
         minSdk = 28
         targetSdk = 36
-        versionCode = 16
-        versionName = "1.8.1"
+        versionCode = 17
+        versionName = "1.8.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -66,6 +66,8 @@ dependencies {
     implementation("com.google.zxing:core:3.5.3")
     implementation("androidx.work:work-runtime-ktx:2.9.0")
     implementation("com.google.android.play:review:2.0.2")
+    // Force une version récente de fragment (la lib review embarque fragment 1.1.0, signalé obsolète par la Play Console)
+    implementation("androidx.fragment:fragment:1.8.9")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
