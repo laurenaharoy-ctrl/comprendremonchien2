@@ -1359,10 +1359,10 @@ fun InfoAvantQuestionnaireScreen(modifier: Modifier = Modifier, onCommencer: () 
             }
 
             Text(tr(
-                "Je suis Lauréna Haroy, comportementaliste animalier depuis 2007. J'ai créé cette application pour aider les propriétaires qui rencontrent des difficultés avec leur chien, et pour éviter que ces difficultés finissent en abandon.",
-                "I'm Lauréna Haroy, an animal behaviourist since 2007. I created this app to help owners who are having difficulties with their dog, and to keep those difficulties from ending in abandonment.",
-                "Ich bin Lauréna Haroy, Verhaltensberaterin für Tiere seit 2007. Ich habe diese App entwickelt, um Haltern zu helfen, die Schwierigkeiten mit ihrem Hund haben, und um zu verhindern, dass diese Schwierigkeiten mit einer Abgabe oder Aussetzung enden.",
-                "Soy Lauréna Haroy, especialista en comportamiento animal desde 2007. Creé esta aplicación para ayudar a los propietarios que tienen dificultades con su perro y para evitar que esas dificultades terminen en abandono."),
+                "Comportementaliste animalier depuis 2007, j'ai créé cette application pour aider les propriétaires qui rencontrent des difficultés avec leur chien, et pour éviter que ces difficultés finissent en abandon.",
+                "As an animal behaviourist since 2007, I created this app to help owners who are having difficulties with their dog, and to keep those difficulties from ending in abandonment.",
+                "Als Verhaltensberaterin für Tiere seit 2007 habe ich diese App entwickelt, um Haltern zu helfen, die Schwierigkeiten mit ihrem Hund haben, und um zu verhindern, dass diese Schwierigkeiten mit einer Abgabe oder Aussetzung enden.",
+                "Especialista en comportamiento animal desde 2007, creé esta aplicación para ayudar a los propietarios que tienen dificultades con su perro y para evitar que esas dificultades terminen en abandono."),
                 style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
 
             Text(tr(
