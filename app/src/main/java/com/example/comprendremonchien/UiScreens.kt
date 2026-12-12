@@ -1379,10 +1379,10 @@ fun InfoAvantQuestionnaireScreen(modifier: Modifier = Modifier, onCommencer: () 
                     Text(tr("Aucune adresse e-mail demandée", "No email address required", "Keine E-Mail-Adresse erforderlich", "No se pide ningún correo electrónico"),
                         style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = marronTexte())
                     Text(tr(
-                        "Vos réponses restent sur votre téléphone. Votre bilan en PDF, c'est vous qui choisissez de l'enregistrer ou de l'envoyer. Vous ne recevrez jamais de publicité.",
-                        "Your answers stay on your phone. You decide whether to save or send your PDF report. You will never receive any advertising.",
-                        "Ihre Antworten bleiben auf Ihrem Telefon. Sie entscheiden selbst, ob Sie Ihre PDF-Einschätzung speichern oder versenden. Sie erhalten niemals Werbung.",
-                        "Tus respuestas se quedan en tu teléfono. Tú decides si guardas o envías tu evaluación en PDF. Nunca recibirás publicidad."),
+                        "Vos réponses restent sur votre téléphone. À la fin, vous pouvez enregistrer votre bilan en PDF, ou l'envoyer par e-mail à vous-même ou à qui vous voulez (votre vétérinaire, un proche…). L'application n'enregistre jamais aucune adresse, et vous ne recevrez jamais de publicité.",
+                        "Your answers stay on your phone. At the end, you can save your PDF report, or email it to yourself or to anyone you like (your vet, a relative…). The app never stores any address, and you will never receive any advertising.",
+                        "Ihre Antworten bleiben auf Ihrem Telefon. Am Ende können Sie Ihre Einschätzung als PDF speichern oder per E-Mail an sich selbst oder an wen Sie möchten senden (Ihren Tierarzt, einen Angehörigen…). Die App speichert niemals eine Adresse, und Sie erhalten niemals Werbung.",
+                        "Tus respuestas se quedan en tu teléfono. Al final, puedes guardar tu evaluación en PDF o enviarla por correo electrónico a ti mismo o a quien quieras (tu veterinario, un familiar…). La aplicación nunca guarda ninguna dirección y nunca recibirás publicidad."),
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
