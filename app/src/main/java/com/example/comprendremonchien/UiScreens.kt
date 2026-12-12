@@ -1331,3 +1331,83 @@ fun ParametresScreen(modifier: Modifier = Modifier, onRevoirOnboarding: () -> Un
         }
     }
 }
+
+// ─── Page d'information avant le questionnaire ───────────────
+@Composable
+fun InfoAvantQuestionnaireScreen(modifier: Modifier = Modifier, onCommencer: () -> Unit) {
+    val context = LocalContext.current
+    val isDark = isSystemInDarkTheme()
+    EditorialContainer(modifier = modifier.fillMaxSize().windowInsetsPadding(WindowInsets.navigationBars).padding(horizontal = 20.dp, vertical = 8.dp)) {
+        Column(
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(tr("Avant de commencer", "Before you start", "Bevor Sie beginnen", "Antes de empezar"),
+                style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, color = marronTexte(), textAlign = TextAlign.Center)
+
+            // Encadré bien visible
+            Box(
+                modifier = Modifier.fillMaxWidth()
+                    .background(PremiumPalette.Primary, RoundedCornerShape(18.dp))
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(tr("100 % gratuit\nSans publicité · Sans inscription", "100% free\nNo ads · No sign-up", "100 % kostenlos\nKeine Werbung · Keine Anmeldung", "100 % gratis\nSin publicidad · Sin registro"),
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
+            }
+
+            Text(tr(
+                "Je suis Lauréna Haroy, comportementaliste animalier depuis 2007. J'ai créé cette application pour aider les propriétaires qui rencontrent des difficultés avec leur chien, et pour éviter que ces difficultés finissent en abandon.",
+                "I'm Lauréna Haroy, an animal behaviourist since 2007. I created this app to help owners who are having difficulties with their dog, and to keep those difficulties from ending in abandonment.",
+                "Ich bin Lauréna Haroy, Verhaltensberaterin für Tiere seit 2007. Ich habe diese App entwickelt, um Haltern zu helfen, die Schwierigkeiten mit ihrem Hund haben, und um zu verhindern, dass diese Schwierigkeiten mit einer Abgabe oder Aussetzung enden.",
+                "Soy Lauréna Haroy, especialista en comportamiento animal desde 2007. Creé esta aplicación para ayudar a los propietarios que tienen dificultades con su perro y para evitar que esas dificultades terminen en abandono."),
+                style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
+
+            Text(tr(
+                "C'est pour cette raison qu'elle est entièrement gratuite et ne contient aucune publicité.",
+                "That is why it is completely free and contains no ads.",
+                "Deshalb ist sie völlig kostenlos und enthält keinerlei Werbung.",
+                "Por eso es totalmente gratuita y no contiene publicidad."),
+                style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = marronTexte(), textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
+
+            Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = if (isDark) Color(0xFF231B17) else PremiumPalette.PaperSoft),
+                border = BorderStroke(1.dp, if (isDark) Color(0xFF56433B) else PremiumPalette.Border)) {
+                Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(tr("Aucune adresse e-mail demandée", "No email address required", "Keine E-Mail-Adresse erforderlich", "No se pide ningún correo electrónico"),
+                        style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = marronTexte())
+                    Text(tr(
+                        "Vos réponses restent sur votre téléphone. Votre bilan en PDF, c'est vous qui choisissez de l'enregistrer ou de l'envoyer. Vous ne recevrez jamais de publicité.",
+                        "Your answers stay on your phone. You decide whether to save or send your PDF report. You will never receive any advertising.",
+                        "Ihre Antworten bleiben auf Ihrem Telefon. Sie entscheiden selbst, ob Sie Ihre PDF-Einschätzung speichern oder versenden. Sie erhalten niemals Werbung.",
+                        "Tus respuestas se quedan en tu teléfono. Tú decides si guardas o envías tu evaluación en PDF. Nunca recibirás publicidad."),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+
+            Text(tr("Le questionnaire prend environ 3 minutes.", "The questionnaire takes about 3 minutes.", "Der Fragebogen dauert etwa 3 Minuten.", "El cuestionario dura unos 3 minutos."),
+                style = styleDoux(), color = marronTexte(), textAlign = TextAlign.Center)
+
+            PrimaryGlowButton(text = tr("Commencer le questionnaire", "Start the questionnaire", "Fragebogen starten", "Empezar el cuestionario"),
+                onClick = onCommencer, leading = { Icon(Icons.Rounded.Pets, contentDescription = null, tint = Color.White) })
+
+            // Lien vers l'autre application
+            Text(
+                text = tr("Vous avez aussi un chat ? Découvrez l'application Comprendre mon chat",
+                    "Do you also have a cat? Discover the Understanding My Cat app",
+                    "Haben Sie auch eine Katze? Entdecken Sie die App Meine Katze verstehen",
+                    "¿También tienes un gato? Descubre la aplicación Comprender a mi gato"),
+                style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = PremiumPalette.PrimarySoft,
+                textAlign = TextAlign.Center, textDecoration = TextDecoration.Underline,
+                modifier = Modifier.fillMaxWidth().clickable {
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.laurena.comprendremonchat&utm_source=appli_chien")))
+                    } catch (e: Exception) { }
+                }.padding(vertical = 8.dp)
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+        }
+    }
+}

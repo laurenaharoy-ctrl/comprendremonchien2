@@ -124,6 +124,9 @@ fun ComprendreMonChienApp() {
     var proposerAvis by remember { mutableStateOf(false) }
     var lettreVue by remember { mutableStateOf(false) }
     var screen by remember { mutableStateOf<AppScreen>(AppScreen.Accueil) }
+    // Page d'information affichée avant de lancer un nouveau questionnaire
+    var afficherInfo by remember { mutableStateOf(false) }
+    LaunchedEffect(screen) { if (screen != AppScreen.Accueil) afficherInfo = false }
     var hasSavedProgress by remember { mutableStateOf(false) }
     var isLoaded by remember { mutableStateOf(false) }
     var screenAvantFeedback by remember { mutableStateOf<AppScreen>(AppScreen.Accueil) }
@@ -411,17 +414,26 @@ Enviado desde la aplicación ${strAppName()}
                 }
 
                 AppScreen.Accueil -> {
+                    if (afficherInfo) {
+                        BackHandler { afficherInfo = false }
+                        InfoAvantQuestionnaireScreen(
+                            modifier = Modifier.padding(padding),
+                            onCommencer = {
+                                afficherInfo = false
+                                reponsesTexte.clear()
+                                reponsesChoix.clear()
+                                indexQuestion = 0; lettreVue = false
+                                screen = AppScreen.Questionnaire
+                                clearSavedState()
+                                saveState()
+                            }
+                        )
+                        return@Scaffold
+                    }
                     AccueilScreen(
                         modifier = Modifier.padding(padding),
                         hasSavedProgress = hasSavedProgress,
-                        onCommencer = {
-                            reponsesTexte.clear()
-                            reponsesChoix.clear()
-                            indexQuestion = 0; lettreVue = false
-                            screen = AppScreen.Questionnaire
-                            clearSavedState()
-                            saveState()
-                        },
+                        onCommencer = { afficherInfo = true },
                         onReprendre = {
                             // Reprendre à la première question sans réponse (et non depuis le début)
                             val premiereSansReponse = questionsVisibles.indexOfFirst { q ->
