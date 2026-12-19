@@ -35,11 +35,66 @@ data class BilanSauvegarde(
     val conseilPrincipal: String,
     val aDejaMordu: Boolean,
     // Bilan marqué comme « Bilan de référence » (un seul par animal) — absent des anciens bilans : false par défaut
-    val estReference: Boolean = false
+    val estReference: Boolean = false,
+    // Clé de l'hypothèse principale, pour la réafficher dans la langue actuelle.
+    // Absente des anciens bilans : "" par défaut, on retombe alors sur le texte figé.
+    val hypotheseCle: String = ""
 )
 
-/** Clé qui permet de regrouper les bilans d'un même animal (insensible aux majuscules et aux espaces). */
-fun BilanSauvegarde.cleAnimal(): String = nomChien.trim().lowercase(Locale.ROOT)
+/**
+ * Replis utilisés quand aucun nom n'a été saisi, dans les 4 langues de l'appli.
+ * Les anciens bilans ont pu figer l'un de ces libellés dans nomChien (dans la langue
+ * de l'époque) ; les nouveaux bilans stockent le nom brut, vide si absent.
+ */
+private val NOMS_REPLI_HISTORIQUE = setOf("votre chien", "your dog", "ihr hund", "tu perro")
+
+/** Vrai si ce nom est absent ou n'est que le repli « votre chien » (dans une des 4 langues). */
+fun estNomRepliHistorique(nom: String): Boolean =
+    nom.trim().lowercase(Locale.ROOT).let { it.isEmpty() || it in NOMS_REPLI_HISTORIQUE }
+
+/**
+ * Clé qui permet de regrouper les bilans d'un même animal (insensible aux majuscules
+ * et aux espaces). Le repli « votre chien », quelle que soit la langue dans laquelle
+ * il a été figé, donne toujours la même clé vide : pas de groupe par langue.
+ */
+fun cleAnimalPourNom(nom: String): String =
+    if (estNomRepliHistorique(nom)) "" else nom.trim().lowercase(Locale.ROOT)
+
+fun BilanSauvegarde.cleAnimal(): String = cleAnimalPourNom(nomChien)
+
+/** Nom à afficher : le repli est régénéré dans la langue actuelle, sinon le nom saisi. */
+fun BilanSauvegarde.nomAfficheHistorique(): String =
+    if (estNomRepliHistorique(nomChien)) nomChienAffiche("") else nomChien.trim()
+
+private fun localeHistorique(): Locale = when (appLang()) {
+    AppLang.EN -> Locale.US
+    AppLang.DE -> Locale.GERMAN
+    AppLang.ES -> Locale("es")
+    AppLang.FR -> Locale.FRENCH
+}
+
+/**
+ * Date à afficher, reformatée depuis le timestamp dans la langue actuelle.
+ * Sans timestamp exploitable (anciens bilans), on garde la date stockée telle quelle.
+ */
+fun BilanSauvegarde.dateAffichee(): String =
+    if (dateTimestamp <= 0) date
+    else SimpleDateFormat(strDateFormatHistorique(), localeHistorique()).format(Date(dateTimestamp))
+
+/** Profil type régénéré depuis les scores, dans la langue actuelle. */
+fun BilanSauvegarde.profilTypeAffiche(): String =
+    QuestionnaireEngine.determinerProfilType(peur, attachement, impulsivite, reactivite)
+
+/** Hypothèse principale dans la langue actuelle (texte figé en repli pour les anciens bilans). */
+fun BilanSauvegarde.hypotheseAffichee(): String =
+    texteHypothesePrincipale(hypotheseCle, hypothesePrincipale)
+
+/** Conseil principal régénéré depuis les scores, dans la langue actuelle. */
+fun BilanSauvegarde.conseilAffiche(): String =
+    QuestionnaireEngine.conseilPrincipal(
+        QuestionnaireEngine.determinerProblemePrincipal(peur, attachement, impulsivite, reactivite),
+        peur, attachement, impulsivite, reactivite
+    )
 
 /**
  * Chaque animal a toujours un bilan de référence : celui choisi par l'utilisateur,
@@ -60,9 +115,11 @@ object HistoriqueManager {
     suspend fun sauvegarderBilan(context: Context, nomChien: String, analyse: ResultatAnalyse) {
         val bilan = BilanSauvegarde(
             id = UUID.randomUUID().toString(),
-            date = SimpleDateFormat(strDateFormatHistorique(), Locale.getDefault()).format(Date()),
+            date = SimpleDateFormat(strDateFormatHistorique(), localeHistorique()).format(Date()),
             dateTimestamp = System.currentTimeMillis(),
-            nomChien = nomChienAffiche(nomChien),
+            // Nom brut (vide si absent) : le repli « votre chien » est régénéré à l'affichage,
+            // dans la langue du moment, au lieu d'être figé dans la langue de la sauvegarde.
+            nomChien = nomChien.trim(),
             profilType = analyse.profil.profilType,
             prioriteAction = analyse.prioriteAction.name,
             niveauSituation = analyse.niveauSituation.name,
@@ -72,7 +129,8 @@ object HistoriqueManager {
             reactivite = analyse.reactivite,
             hypothesePrincipale = analyse.hypothesePrincipale,
             conseilPrincipal = analyse.conseilPrincipal,
-            aDejaMordu = analyse.aDejaMordu
+            aDejaMordu = analyse.aDejaMordu,
+            hypotheseCle = analyse.hypotheseCle
         )
 
         context.historiqueDataStore.edit { prefs ->
@@ -159,6 +217,7 @@ object HistoriqueManager {
             put("conseilPrincipal", bilan.conseilPrincipal)
             put("aDejaMordu", bilan.aDejaMordu)
             put("estReference", bilan.estReference)
+            put("hypotheseCle", bilan.hypotheseCle)
         }
     }
 
@@ -182,7 +241,8 @@ object HistoriqueManager {
                     hypothesePrincipale = obj.getString("hypothesePrincipale"),
                     conseilPrincipal = obj.getString("conseilPrincipal"),
                     aDejaMordu = obj.getBoolean("aDejaMordu"),
-                    estReference = obj.optBoolean("estReference", false)
+                    estReference = obj.optBoolean("estReference", false),
+                    hypotheseCle = obj.optString("hypotheseCle", "")
                 )
             }
         } catch (e: Exception) { emptyList() }

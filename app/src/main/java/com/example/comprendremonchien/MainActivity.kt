@@ -34,7 +34,6 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.core.content.FileProvider
-import java.util.Locale
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -79,6 +78,29 @@ fun AppScreen.toStorageValue(): String = when (this) {
     is AppScreen.HistoriqueDetail -> "historique"
     is AppScreen.Comparaison -> "historique"
     AppScreen.Parametres -> "accueil"
+}
+
+/**
+ * Libellé traduit de l'écran, pour présélectionner la puce « Écran concerné » du
+ * signalement. Indices dans strEcransFeedback() : 0 Accueil, 1 Introduction,
+ * 2 Questionnaire, 3 Résultat, 4 Dictionnaire, 5 Alimentation, 6 Historique,
+ * 7 Général / Autre (écrans sans puce dédiée : paramètres, signalement lui-même).
+ * Ne pas utiliser toStorageValue() ici : c'est un identifiant interne non traduit.
+ */
+fun AppScreen.libelleEcranFeedback(): String {
+    val ecrans = strEcransFeedback()
+    val index = when (this) {
+        AppScreen.Accueil -> 0
+        AppScreen.Onboarding -> 1
+        AppScreen.Questionnaire, AppScreen.Chargement -> 2
+        AppScreen.Resultat -> 3
+        AppScreen.Dictionnaire, is AppScreen.DictionnaireDetail -> 4
+        AppScreen.Alimentation -> 5
+        AppScreen.Historique, is AppScreen.HistoriqueAnimal,
+        is AppScreen.HistoriqueDetail, is AppScreen.Comparaison -> 6
+        AppScreen.Feedback, AppScreen.Parametres -> 7
+    }
+    return ecrans.getOrElse(index) { ecrans.last() }
 }
 
 fun screenFromStorage(value: String): AppScreen = when {
@@ -235,7 +257,7 @@ Envoyé depuis l'application ${strAppName()}
         """.trimIndent(),
             """
 Category: $categorie
-Screen: $ecran
+Affected screen: $ecran
 App version: $version
 
 Message:
@@ -246,7 +268,7 @@ Sent from the ${strAppName()} app
         """.trimIndent(),
             """
 Kategorie: $categorie
-Bildschirm: $ecran
+Betroffener Bildschirm: $ecran
 App-Version: $version
 
 Nachricht:
@@ -257,7 +279,7 @@ Gesendet aus der App ${strAppName()}
         """.trimIndent(),
             """
 Categoría: $categorie
-Pantalla: $ecran
+Pantalla afectada: $ecran
 Versión de la aplicación: $version
 
 Mensaje:
@@ -569,7 +591,7 @@ Enviado desde la aplicación ${strAppName()}
                         },
                         onOpenHistorique = {
                             // Ouvre directement les bilans du chien qui vient d'être évalué
-                            screen = ecranHistoriquePour(nomChienAffiche(reponsesTexte["nom_chien"].orEmpty()).trim().lowercase(Locale.ROOT))
+                            screen = ecranHistoriquePour(cleAnimalPourNom(reponsesTexte["nom_chien"].orEmpty()))
                             saveState()
                         }
                     )
@@ -597,7 +619,7 @@ Enviado desde la aplicación ${strAppName()}
                 AppScreen.Feedback -> {
                     FeedbackScreen(
                         modifier = Modifier.padding(padding),
-                        ecranActuel = screenAvantFeedback.toStorageValue(),
+                        ecranActuel = screenAvantFeedback.libelleEcranFeedback(),
                         onEnvoyer = { categorie, ecran, message ->
                             val version = try {
                                 context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "?"
@@ -623,7 +645,7 @@ Enviado desde la aplicación ${strAppName()}
                         HistoriqueComparableScreen(
                             modifier = Modifier.padding(padding),
                             bilans = bilans,
-                            nomAnimal = bilans.firstOrNull()?.nomChien,
+                            nomAnimal = bilans.firstOrNull()?.nomAfficheHistorique(),
                             onOuvrirBilan = { bilanId -> screen = AppScreen.HistoriqueDetail(bilanId) },
                             onSupprimerBilan = { bilanId ->
                                 scope.launch { HistoriqueManager.supprimerBilan(context, bilanId) }
@@ -650,7 +672,7 @@ Enviado desde la aplicación ${strAppName()}
                         HistoriqueComparableScreen(
                             modifier = Modifier.padding(padding),
                             bilans = bilansAnimal,
-                            nomAnimal = bilansAnimal.first().nomChien,
+                            nomAnimal = bilansAnimal.first().nomAfficheHistorique(),
                             onOuvrirBilan = { bilanId -> screen = AppScreen.HistoriqueDetail(bilanId) },
                             onSupprimerBilan = { bilanId ->
                                 scope.launch { HistoriqueManager.supprimerBilan(context, bilanId) }

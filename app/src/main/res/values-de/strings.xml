@@ -7,7 +7,7 @@
     <string name="btn_reprendre">Fragebogen fortsetzen</string>
     <string name="btn_dictionnaire">Lexikon</string>
     <string name="btn_alimentation">Ernährung</string>
-    <string name="btn_commencer">Los geht’s</string>
+    <string name="btn_commencer">Starten</string>
     <string name="btn_continuer">Weiter</string>
     <string name="btn_suivant">Weiter</string>
     <string name="btn_retour">Zurück</string>
@@ -87,7 +87,7 @@
     <string name="resultat_quand_aide">Wann Sie Hilfe suchen sollten</string>
     <string name="resultat_morsure_pro">Es wurde ein Biss gemeldet – eine professionelle Begleitung wird empfohlen.</string>
     <string name="resultat_important">Wichtig</string>
-    <string name="resultat_disclaimer">Diese Einschätzung ist nur ein Anhaltspunkt. Sie ersetzt weder einen Tierarzt noch eine Fachperson für Verhalten.</string>
+    <string name="resultat_disclaimer">Diese Einschätzung dient nur zur Orientierung. Sie ersetzt weder einen Tierarzt noch eine Fachperson für Hundeverhalten.</string>
     <string name="resultat_aller_plus_loin">Weiterführendes für %1$s</string>
     <string name="resultat_fiches_comportementales">Infoblätter zum Verhalten</string>
     <string name="resultat_reperes_alimentation">Ernährung auf einen Blick</string>
@@ -101,7 +101,7 @@
     <!-- Morsure -->
     <string name="morsure_titre">ACHTUNG – BISS GEMELDET</string>
     <string name="morsure_texte">%1$s hat bereits gebissen. Diese Situation sollte nicht verharmlost werden.</string>
-    <string name="morsure_conseil">Eine Begleitung durch eine Fachperson für Verhalten wird dringend empfohlen.</string>
+    <string name="morsure_conseil">Eine Begleitung durch eine Fachperson für Hundeverhalten wird dringend empfohlen.</string>
 
     <!-- Dictionnaire comportemental -->
     <string name="dico_titre">Verhaltenslexikon</string>
@@ -160,7 +160,7 @@
     <string name="historique_lecture">Wichtigste Deutung</string>
     <string name="historique_piste">Ein erster konkreter Ansatz</string>
     <string name="historique_rappel_kicker">Zur Erinnerung</string>
-    <string name="historique_rappel_texte">Diese Einschätzung ist eine unverbindliche Momentaufnahme. Die Situation Ihres Hundes kann sich seitdem verändert haben.</string>
+    <string name="historique_rappel_texte">Diese Einschätzung ist eine Momentaufnahme und dient nur zur Orientierung. Die Situation Ihres Hundes kann sich seitdem verändert haben.</string>
 
     <!-- Feedback -->
     <string name="feedback_kicker">Meldung</string>
@@ -170,7 +170,7 @@
     <string name="feedback_ecran_kicker">Betroffener Bildschirm</string>
     <string name="feedback_description_kicker">Beschreibung</string>
     <string name="feedback_description_texte">Beschreiben Sie das Problem oder Ihren Vorschlag so genau wie möglich.</string>
-    <string name="feedback_placeholder">z. B.: Auf dem Ergebnisbildschirm funktioniert die Schaltfläche PDF exportieren nicht…</string>
+    <string name="feedback_placeholder">z. B.: Auf dem Ergebnisbildschirm funktioniert die „PDF“-Schaltfläche nicht…</string>
     <string name="feedback_details_hint">Fügen Sie ein paar Details hinzu, damit wir es besser verstehen.</string>
     <string name="feedback_hint_envoyer">Wählen Sie eine Kategorie und schreiben Sie eine Nachricht, um sie zu senden.</string>
     <string name="feedback_hint_categorie">Wählen Sie eine Kategorie</string>
@@ -187,7 +187,7 @@
     <string name="onboarding_passer">Überspringen</string>
 
     <!-- Notifications -->
-    <string name="notif_channel_nom">Erinnerungen an die Einschätzung</string>
+    <string name="notif_channel_nom">Erinnerungen zur Einschätzung</string>
     <string name="notif_channel_desc">Erinnerungen, die Einschätzung Ihres Hundes zu wiederholen</string>
     <string name="notif_titre">Zeit für eine neue Einschätzung?</string>
     <string name="notif_texte">Bei %1$s kann sich viel verändert haben 🐾</string>
@@ -201,14 +201,14 @@
     <string name="partage_attachement">Bindung: %1$s</string>
     <string name="partage_impulsivite">Impulsivität: %1$s</string>
     <string name="partage_reactivite">Reaktivität: %1$s</string>
-    <string name="partage_indicatif">⚠️ Unverbindliche Einschätzung</string>
+    <string name="partage_indicatif">⚠️ Orientierende Einschätzung</string>
 
     <!-- PDF -->
     <string name="pdf_bilan_emotionnel">Emotionale Einschätzung</string>
-    <string name="pdf_footer">Meinen Hund verstehen  •  Unverbindliche emotionale Einschätzung</string>
+    <string name="pdf_footer">Meinen Hund verstehen  •  Orientierende emotionale Einschätzung</string>
     <string name="pdf_page">Seite %1$d / 4</string>
     <string name="pdf_4axes">Die 4 Dimensionen</string>
-    <string name="pdf_hypothese">Mögliche Deutung</string>
+    <string name="pdf_hypothese">Arbeitshypothese</string>
     <string name="pdf_se_passe">Was wahrscheinlich geschieht</string>
     <string name="pdf_facteurs">Erkannte Faktoren</string>
     <string name="pdf_aggravants">Was die Lage verschlimmern kann</string>
@@ -220,13 +220,13 @@
     <string name="pdf_a_retenir">Das Wichtigste</string>
     <string name="pdf_conclusion">Fazit</string>
     <string name="pdf_conclusion_texte">Ziel ist es nicht, %1$s ein Etikett aufzudrücken, sondern besser zu verstehen, was geschieht, und auf eine passendere, konkretere und beruhigendere Weise voranzukommen.</string>
-    <string name="pdf_disclaimer">Diese Einschätzung ist unverbindlich. Sie ersetzt nicht den Rat eines Tierarztes oder einer Fachperson für Tierverhalten. Sie kann als Gesprächsgrundlage bei einer Beratung dienen.</string>
+    <string name="pdf_disclaimer">Diese Einschätzung dient nur zur Orientierung. Sie ersetzt nicht den Rat eines Tierarztes oder einer Fachperson für Hundeverhalten. Sie kann als Gesprächsgrundlage bei einer Beratung dienen.</string>
     <string name="pdf_genere_auto">Automatisch erstelltes Dokument</string>
     <string name="pdf_retrouvez">Nutzen Sie die App, um die Entwicklung Ihres Hundes zu verfolgen.</string>
     <string name="pdf_acceder">QR-Code scannen, um die App zu öffnen</string>
     <string name="pdf_morsure_texte">Bei dieser Einschätzung wurde ein Biss gemeldet. Eine professionelle Begleitung wird empfohlen, um die Situation zu beurteilen und den Alltag sicherer zu machen.</string>
     <string name="pdf_en_un_coup">Auf einen Blick</string>
-    <string name="pdf_axe_principal">Hauptachse</string>
+    <string name="pdf_axe_principal">Hauptbereich</string>
     <string name="pdf_situation">Situation</string>
     <string name="pdf_besoin">Hauptbedürfnis</string>
     <string name="pdf_aide">Mögliche Unterstützung</string>
@@ -238,11 +238,11 @@
     <string name="pdf_aide_educateur_besoin">Hundetrainer bei Bedarf</string>
     <string name="pdf_recap_profil">%1$s zeigt vor allem ein Profil „%2$s“.</string>
     <string name="pdf_recap_situation">Situation: %1$s.</string>
-    <string name="pdf_recap_axe">Hauptachse: %1$s.</string>
+    <string name="pdf_recap_axe">Hauptbereich: %1$s.</string>
 
     <!-- Priorités -->
     <string name="priorite_faible">Gering</string>
-    <string name="priorite_moderee">Mäßig</string>
+    <string name="priorite_moderee">Mittel</string>
     <string name="priorite_elevee">Hoch</string>
     <string name="priorite_urgente">Dringend</string>
 
@@ -254,7 +254,7 @@
 
     <!-- Niveaux situation -->
     <string name="situation_stable">Stabil</string>
-    <string name="situation_a_travailler">Handlungsbedarf</string>
+    <string name="situation_a_travailler">Zu verbessern</string>
     <string name="situation_sensible">Heikel</string>
 
     <!-- Libellés axes -->
@@ -303,7 +303,7 @@
     <string name="content_description_signalement">Ein Problem melden</string>
     <string name="content_description_morsure">Biss gemeldet</string>
     <string name="content_description_supprimer">Löschen</string>
-    <string name="content_description_logo">Logo Meinen Hund verstehen</string>
+    <string name="content_description_logo">Logo „Meinen Hund verstehen“</string>
 
     <!-- Choisir app partage -->
     <string name="partage_chooser">Teilen</string>

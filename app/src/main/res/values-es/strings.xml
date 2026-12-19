@@ -1,4 +1,312 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Comprender a mi perro</string>
+
+    <!-- Navigation / Boutons généraux -->
+    <string name="btn_demarrer_bilan">Iniciar la evaluación</string>
+    <string name="btn_reprendre">Continuar el cuestionario</string>
+    <string name="btn_dictionnaire">Diccionario</string>
+    <string name="btn_alimentation">Alimentación</string>
+    <string name="btn_commencer">Empezar</string>
+    <string name="btn_continuer">Continuar</string>
+    <string name="btn_suivant">Siguiente</string>
+    <string name="btn_retour">Volver</string>
+    <string name="btn_passer">Omitir</string>
+    <string name="btn_partager">Compartir</string>
+    <string name="btn_export_pdf">Exportar PDF</string>
+    <string name="btn_copier_resume">Copiar el resumen</string>
+    <string name="btn_recommencer">Empezar de nuevo</string>
+    <string name="btn_voir_livres">Ver mis libros</string>
+    <string name="btn_revoir_introduction">Ver de nuevo la introducción</string>
+    <string name="btn_politique_confidentialite">Política de privacidad</string>
+    <string name="btn_retour_rubriques">Volver a las secciones</string>
+    <string name="btn_retour_categorie">Volver a la categoría</string>
+    <string name="btn_supprimer">Eliminar</string>
+    <string name="btn_supprimer_tout">Eliminar todo el historial</string>
+    <string name="btn_supprimer_bilan">Eliminar esta evaluación</string>
+    <string name="btn_annuler">Cancelar</string>
+    <string name="btn_envoyer_signalement">Enviar el reporte</string>
+
+    <!-- TopBar / Titres écrans -->
+    <string name="screen_questionnaire">Cuestionario</string>
+    <string name="screen_analyse">Análisis</string>
+    <string name="screen_resultat">Resultado</string>
+    <string name="screen_dictionnaire">Diccionario de comportamiento</string>
+    <string name="screen_fiche_comportementale">Ficha de comportamiento</string>
+    <string name="screen_alimentation">Alimentación</string>
+    <string name="screen_signalement">Reporte</string>
+    <string name="screen_historique">Historial de evaluaciones</string>
+    <string name="screen_detail_bilan">Detalle de la evaluación</string>
+    <string name="screen_parametres">Ajustes</string>
+
+    <!-- Accueil -->
+    <string name="accueil_titre">Comprender a mi perro</string>
+    <string name="accueil_bienvenue">Te damos la bienvenida</string>
+
+    <!-- Introduction -->
+    <string name="intro_kicker">Antes de empezar</string>
+    <string name="intro_duree">Este cuestionario te llevará unos 5 minutos.</string>
+    <string name="intro_explorer_kicker">Lo que vas a explorar</string>
+    <string name="intro_explorer_1">Su sensibilidad emocional</string>
+    <string name="intro_explorer_2">Su necesidad de apego</string>
+    <string name="intro_explorer_3">Su manejo de la excitación</string>
+    <string name="intro_explorer_4">Su reactividad al entorno</string>
+
+    <!-- Questionnaire -->
+    <string name="question_reponse_label">Tu respuesta</string>
+    <string name="question_reponse_placeholder">Ej.: Rocky</string>
+    <string name="question_hint_texte">Escribe una respuesta para continuar</string>
+    <string name="question_hint_choix">Elige una respuesta para continuar</string>
+
+    <!-- Chargement analyse -->
+    <string name="chargement_msg1">Analizando…</string>
+    <string name="chargement_msg2">Leyendo el perfil de tu perro…</string>
+    <string name="chargement_msg3">Preparando tu evaluación…</string>
+
+    <!-- Résultat -->
+    <string name="resultat_kicker">Tu evaluación</string>
+    <string name="resultat_titre_bilan">Evaluación para %1$s</string>
+    <string name="resultat_lecture_principale">Lectura principal</string>
+    <string name="resultat_priorite">Prioridad: %1$s</string>
+    <string name="resultat_ressent">Lo que probablemente siente %1$s</string>
+    <string name="resultat_coup_oeil">De un vistazo</string>
+    <string name="resultat_facteurs">Factores detectados</string>
+    <string name="resultat_niveau_situation">Nivel de la situación</string>
+    <string name="resultat_inquieter">¿Hay que preocuparse?</string>
+    <string name="resultat_se_passe">Lo que probablemente está pasando</string>
+    <string name="resultat_levier_principal">Primer paso concreto</string>
+    <string name="resultat_point_appui">El punto de apoyo principal</string>
+    <string name="resultat_pourquoi">¿Por qué es así?</string>
+    <string name="resultat_comprendre_agir">Comprender para actuar mejor</string>
+    <string name="resultat_changement">A menudo es aquí donde el cambio empieza a tomar forma.</string>
+    <string name="resultat_3_jours">Los próximos 3 días</string>
+    <string name="resultat_a_faire">Qué hacer</string>
+    <string name="resultat_a_eviter">Qué evitar</string>
+    <string name="resultat_a_observer">Qué observar</string>
+    <string name="resultat_conseils_complementaires">Consejos complementarios</string>
+    <string name="resultat_quand_aide">Cuándo pedir ayuda</string>
+    <string name="resultat_morsure_pro">Se ha registrado una mordedura: se recomienda el acompañamiento de un profesional.</string>
+    <string name="resultat_important">Importante</string>
+    <string name="resultat_disclaimer">Esta evaluación es solo orientativa. No sustituye a un veterinario ni a un especialista en comportamiento animal.</string>
+    <string name="resultat_aller_plus_loin">Para ir más lejos con %1$s</string>
+    <string name="resultat_fiches_comportementales">Fichas de comportamiento</string>
+    <string name="resultat_reperes_alimentation">Pautas de alimentación</string>
+    <string name="resultat_a_retenir">Lo esencial</string>
+    <string name="resultat_le_livre">El libro</string>
+    <string name="resultat_aller_plus_loin_livre">Si quieres profundizar</string>
+    <string name="resultat_copie">Copiado</string>
+    <string name="resultat_profil_race">Perfil de raza</string>
+    <string name="resultat_predispositions">Predisposiciones frecuentes en este grupo</string>
+
+    <!-- Morsure -->
+    <string name="morsure_titre">ATENCIÓN: MORDEDURA SEÑALADA</string>
+    <string name="morsure_texte">%1$s ya ha mordido. Esta situación no debe tomarse a la ligera.</string>
+    <string name="morsure_conseil">Se recomienda encarecidamente el acompañamiento de un especialista en comportamiento animal.</string>
+
+    <!-- Dictionnaire comportemental -->
+    <string name="dico_titre">Diccionario de comportamiento</string>
+    <string name="dico_sous_titre">Pautas para leer mejor el lenguaje del perro</string>
+    <string name="dico_recherche_placeholder">Buscar una ficha…</string>
+    <string name="dico_aucun_resultat">Ninguna ficha coincide con «%1$s».</string>
+    <string name="dico_important">Importante</string>
+    <string name="dico_disclaimer">Estas fichas ofrecen pautas de lectura. No sustituyen la opinión de un profesional.</string>
+    <string name="dico_rappel">Un comportamiento aislado no siempre basta para sacar conclusiones. El contexto y el conjunto del lenguaje corporal cuentan igual.</string>
+    <string name="dico_fiche_kicker">Ficha de comportamiento</string>
+    <string name="dico_explication">Explicación</string>
+    <string name="dico_que_faire">Qué hacer</string>
+    <string name="dico_a_eviter">Qué evitar</string>
+    <string name="dico_rappel_kicker">Recuerda</string>
+    <string name="dico_fiche_introuvable">Ficha no encontrada.</string>
+
+    <!-- Alimentation -->
+    <string name="alim_titre">Alimentación del perro</string>
+    <string name="alim_sous_titre">Pautas prácticas para alimentar a tu perro con tranquilidad.</string>
+    <string name="alim_a_retenir_kicker">Lo esencial primero</string>
+    <string name="alim_retenir_1">Todo cambio de alimentación debe ser progresivo.</string>
+    <string name="alim_retenir_2">Incluso un alimento común para las personas puede no ser adecuado para el perro.</string>
+    <string name="alim_retenir_3">Ante una ingestión sospechosa o síntomas, más vale prevenir que esperar.</string>
+    <string name="alim_important">Importante</string>
+    <string name="alim_disclaimer">Esta guía ofrece pautas generales. No sustituye a un veterinario.</string>
+    <string name="alim_rappel">Ante síntomas o una ingestión dudosa, consulta preferentemente a un veterinario.</string>
+    <string name="alim_cat_dangereux_desc">Los alimentos que debes evitar para no equivocarte.</string>
+    <string name="alim_cat_autorises_desc">Las pautas básicas para dar de comer sin improvisar.</string>
+    <string name="alim_cat_ingestion_desc">Qué hacer si el perro se ha tragado algo.</string>
+    <string name="alim_cat_digestion_desc">Hierba, vómitos, heces y pequeñas señales digestivas.</string>
+
+    <!-- Paramètres -->
+    <string name="params_kicker">Ajustes</string>
+    <string name="params_app_titre">Comprender a mi perro</string>
+    <string name="params_version">Versión %1$s</string>
+    <string name="params_tutoriel_kicker">Tutorial</string>
+    <string name="params_tutoriel_texte">Ver de nuevo la presentación de la aplicación desde el principio.</string>
+    <string name="params_confidentialite_kicker">Privacidad</string>
+    <string name="params_confidentialite_texte">Esta aplicación no recopila ningún dato personal. Las evaluaciones se guardan únicamente en tu dispositivo. Las notificaciones son locales.</string>
+    <string name="params_a_propos_kicker">Acerca de</string>
+    <string name="params_a_propos_texte">Desarrollada con cuidado para ayudar a los dueños a comprender mejor a su perro.</string>
+
+    <!-- Historique -->
+    <string name="historique_titre">Historial de evaluaciones</string>
+    <string name="historique_aucun">Todavía no hay evaluaciones guardadas.</string>
+    <string name="historique_nb_bilans">%1$d evaluación guardada</string>
+    <string name="historique_nb_bilans_plural">%1$d evaluaciones guardadas</string>
+    <string name="historique_vide_texte">Las evaluaciones aparecerán aquí automáticamente después de cada cuestionario completado.</string>
+    <string name="historique_supprimer_titre">¿Eliminar esta evaluación?</string>
+    <string name="historique_supprimer_texte">La evaluación de %1$s del %2$s se eliminará definitivamente.</string>
+    <string name="historique_supprimer_tout_titre">¿Eliminar todo el historial?</string>
+    <string name="historique_supprimer_tout_texte">Esta acción no se puede deshacer. Todas las evaluaciones guardadas se eliminarán definitivamente.</string>
+    <string name="historique_detail_kicker">Evaluación guardada</string>
+    <string name="historique_synthese">Resumen</string>
+    <string name="historique_carte_profil">Tarjeta del perfil</string>
+    <string name="historique_lecture">Lectura principal</string>
+    <string name="historique_piste">Primer paso concreto</string>
+    <string name="historique_rappel_kicker">Recuerda</string>
+    <string name="historique_rappel_texte">Esta evaluación es un registro orientativo. La situación de tu perro puede haber cambiado desde entonces.</string>
+
+    <!-- Feedback -->
+    <string name="feedback_kicker">Reporte</string>
+    <string name="feedback_titre">¿Algo no funciona?</string>
+    <string name="feedback_sous_titre">Tus comentarios son valiosos. Describe el problema o la sugerencia y la tendremos en cuenta.</string>
+    <string name="feedback_type_kicker">Tipo de reporte</string>
+    <string name="feedback_ecran_kicker">Pantalla afectada</string>
+    <string name="feedback_description_kicker">Descripción</string>
+    <string name="feedback_description_texte">Describe el problema o tu sugerencia con el mayor detalle posible.</string>
+    <string name="feedback_placeholder">Ej.: En la pantalla de resultados, el botón Exportar PDF no funciona…</string>
+    <string name="feedback_details_hint">Añade algunos detalles para ayudarnos a entender.</string>
+    <string name="feedback_hint_envoyer">Elige una categoría y escribe un mensaje para enviar.</string>
+    <string name="feedback_hint_categorie">Elige una categoría</string>
+    <string name="feedback_hint_message">escribe un mensaje</string>
+    <string name="feedback_hint_et"> y </string>
+    <string name="feedback_hint_pour"> para enviar.</string>
+    <string name="feedback_confidentialite_kicker">Privacidad</string>
+    <string name="feedback_confidentialite_texte">Tu reporte se envía por correo electrónico directamente desde tu aplicación. No se recopila automáticamente ningún dato personal.</string>
+    <string name="feedback_merci_titre">¡Gracias por tus comentarios!</string>
+    <string name="feedback_merci_texte">Tu mensaje se ha enviado correctamente. Ayudará a mejorar la aplicación.</string>
+    <string name="feedback_aucune_appli_email">No se encontró ninguna aplicación de correo en este dispositivo.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_passer">Omitir</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_nom">Recordatorios de evaluación</string>
+    <string name="notif_channel_desc">Recordatorios para repetir la evaluación de tu perro</string>
+    <string name="notif_titre">¿Y si repites la evaluación?</string>
+    <string name="notif_texte">Muchas cosas pueden haber cambiado para %1$s 🐾</string>
+
+    <!-- Texte partagé -->
+    <string name="partage_titre">Evaluación emocional de %1$s</string>
+    <string name="partage_hypothese">Hipótesis:</string>
+    <string name="partage_priorite">Prioridad:</string>
+    <string name="partage_scores">Puntuaciones:</string>
+    <string name="partage_sensibilite">Sensibilidad: %1$s</string>
+    <string name="partage_attachement">Apego: %1$s</string>
+    <string name="partage_impulsivite">Impulsividad: %1$s</string>
+    <string name="partage_reactivite">Reactividad: %1$s</string>
+    <string name="partage_indicatif">⚠️ Evaluación orientativa</string>
+
+    <!-- PDF -->
+    <string name="pdf_bilan_emotionnel">Evaluación emocional</string>
+    <string name="pdf_footer">Comprender a mi perro  •  Evaluación emocional orientativa</string>
+    <string name="pdf_page">Página %1$d / 4</string>
+    <string name="pdf_4axes">Las 4 dimensiones</string>
+    <string name="pdf_hypothese">Hipótesis de trabajo</string>
+    <string name="pdf_se_passe">Lo que probablemente está pasando</string>
+    <string name="pdf_facteurs">Factores detectados</string>
+    <string name="pdf_aggravants">Lo que puede empeorar la situación</string>
+    <string name="pdf_protecteurs">Lo que ya protege</string>
+    <string name="pdf_plan_action">Plan de acción para %1$s</string>
+    <string name="pdf_levier">Primer paso útil</string>
+    <string name="pdf_prochains_jours">Los próximos días</string>
+    <string name="pdf_conseils">Consejos complementarios</string>
+    <string name="pdf_a_retenir">Lo esencial</string>
+    <string name="pdf_conclusion">Conclusión</string>
+    <string name="pdf_conclusion_texte">El objetivo no es etiquetar a %1$s, sino ayudar a entender mejor lo que pasa y avanzar de forma más adecuada, más concreta y más tranquilizadora.</string>
+    <string name="pdf_disclaimer">Esta evaluación es orientativa. No sustituye la opinión de un veterinario ni de un especialista en comportamiento animal. Puede servir como base de conversación en una consulta.</string>
+    <string name="pdf_genere_auto">Documento generado automáticamente</string>
+    <string name="pdf_retrouvez">Usa la aplicación para seguir la evolución de tu perro.</string>
+    <string name="pdf_acceder">Escanea el código QR para acceder a la aplicación</string>
+    <string name="pdf_morsure_texte">Se ha registrado una mordedura en esta evaluación. Se recomienda el acompañamiento de un profesional para valorar la situación y hacer el día a día más seguro.</string>
+    <string name="pdf_en_un_coup">De un vistazo</string>
+    <string name="pdf_axe_principal">Dimensión principal</string>
+    <string name="pdf_situation">Situación</string>
+    <string name="pdf_besoin">Necesidad principal</string>
+    <string name="pdf_aide">Ayuda a considerar</string>
+    <string name="pdf_profil">Perfil de %1$s</string>
+    <string name="pdf_aide_comportementaliste_rec">Especialista recomendado</string>
+    <string name="pdf_aide_pro_rapide">Consultar pronto a un profesional</string>
+    <string name="pdf_aide_comportementaliste">Especialista en comportamiento</string>
+    <string name="pdf_aide_educateur">Adiestrador canino</string>
+    <string name="pdf_aide_educateur_besoin">Adiestrador canino si hace falta</string>
+    <string name="pdf_recap_profil">%1$s muestra sobre todo un perfil «%2$s».</string>
+    <string name="pdf_recap_situation">Situación: %1$s.</string>
+    <string name="pdf_recap_axe">Dimensión principal: %1$s.</string>
+
+    <!-- Priorités -->
+    <string name="priorite_faible">Baja</string>
+    <string name="priorite_moderee">Moderada</string>
+    <string name="priorite_elevee">Alta</string>
+    <string name="priorite_urgente">Urgente</string>
+
+    <!-- Niveaux axes -->
+    <string name="niveau_peu_marque">Poco pronunciado</string>
+    <string name="niveau_a_surveiller">A vigilar</string>
+    <string name="niveau_marque">Pronunciado</string>
+    <string name="niveau_tres_marque">Muy pronunciado</string>
+
+    <!-- Niveaux situation -->
+    <string name="situation_stable">Estable</string>
+    <string name="situation_a_travailler">Por trabajar</string>
+    <string name="situation_sensible">Delicada</string>
+
+    <!-- Libellés axes -->
+    <string name="axe_sensibilite">Sensibilidad</string>
+    <string name="axe_attachement">Apego</string>
+    <string name="axe_impulsivite">Impulsividad</string>
+    <string name="axe_reactivite">Reactividad</string>
+
+    <!-- Sections questionnaire -->
+    <string name="section_infos_generales">Información general</string>
+    <string name="section_votre_chien">Tu perro</string>
+    <string name="section_sensibilite">Sensibilidad y miedo</string>
+    <string name="section_attachement">Apego y separación</string>
+    <string name="section_excitation">Excitación e impulsividad</string>
+    <string name="section_reactivite">Reactividad</string>
+    <string name="section_aller_plus_loin">Para ir más lejos</string>
+    <string name="section_contexte">Contexto actual</string>
+
+    <!-- Ecrans feedback -->
+    <string name="feedback_ecran_accueil">Inicio</string>
+    <string name="feedback_ecran_intro">Introducción</string>
+    <string name="feedback_ecran_questionnaire">Cuestionario</string>
+    <string name="feedback_ecran_resultat">Resultado</string>
+    <string name="feedback_ecran_dico">Diccionario de comportamiento</string>
+    <string name="feedback_ecran_alim">Alimentación</string>
+    <string name="feedback_ecran_historique">Historial</string>
+    <string name="feedback_ecran_general">General / Otro</string>
+
+    <!-- Catégories signalement -->
+    <string name="signalement_bug_label">Error / Problema técnico</string>
+    <string name="signalement_bug_desc">La aplicación se bloquea o se cierra inesperadamente, un botón no funciona, una pantalla se queda bloqueada…</string>
+    <string name="signalement_contenu_label">Contenido incorrecto</string>
+    <string name="signalement_contenu_desc">Una información parece errónea, un texto no se entiende…</string>
+    <string name="signalement_suggestion_label">Sugerencia</string>
+    <string name="signalement_suggestion_desc">Una idea para mejorar la aplicación o añadir una función…</string>
+    <string name="signalement_autre_label">Otro</string>
+    <string name="signalement_autre_desc">Todo lo que no encaja en las categorías anteriores.</string>
+
+    <!-- Date historique -->
+    <string name="date_format_historique">d \'de\' MMMM \'de\' yyyy, HH:mm</string>
+
+    <!-- Contenu partagé -->
+    <string name="content_description_retour">Volver</string>
+    <string name="content_description_historique">Historial de evaluaciones</string>
+    <string name="content_description_parametres">Ajustes</string>
+    <string name="content_description_signalement">Reportar un problema</string>
+    <string name="content_description_morsure">Mordedura registrada</string>
+    <string name="content_description_supprimer">Eliminar</string>
+    <string name="content_description_logo">Logotipo de Comprender a mi perro</string>
+
+    <!-- Choisir app partage -->
+    <string name="partage_chooser">Compartir</string>
+    <string name="partage_pdf_chooser">Compartir PDF</string>
+    <string name="signalement_chooser">Enviar el reporte</string>
 </resources>

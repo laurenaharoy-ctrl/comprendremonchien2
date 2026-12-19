@@ -46,7 +46,7 @@ val categoriesRacesFr = listOf(
         description = "Races reconnues pour leur sociabilité et leur désir de plaire.",
         races = listOf(
             "Golden Retriever", "Labrador Retriever", "Cocker Spaniel Anglais",
-            "Cocker Américain", "Springer Spaniel", "Flat Coated Retriever",
+            "Cocker Américain", "Springer Spaniel", "Flat-Coated Retriever",
             "Nova Scotia Duck Tolling Retriever", "Cavalier King Charles"
         ),
         predispositions = listOf(
@@ -172,7 +172,7 @@ val categoriesRacesFr = listOf(
 
     CategorieRace(
         id = "croise",
-        nom = "Croisé / Bâtard / Race inconnue",
+        nom = "Croisé / race inconnue",
         emoji = "🐕‍🦺",
         description = "Chiens de race mixte ou dont la race n'est pas connue.",
         races = listOf(
@@ -192,7 +192,7 @@ val categoriesRacesEn = listOf(
 
     CategorieRace(
         id = "bergers",
-        nom = "Herding & sheepdogs",
+        nom = "Herding dogs",
         emoji = "🐕",
         description = "Breeds selected to work in close collaboration with humans.",
         races = listOf(
@@ -216,7 +216,7 @@ val categoriesRacesEn = listOf(
         description = "Breeds known for their sociability and eagerness to please.",
         races = listOf(
             "Golden Retriever", "Labrador Retriever", "English Cocker Spaniel",
-            "American Cocker Spaniel", "Springer Spaniel", "Flat Coated Retriever",
+            "American Cocker Spaniel", "Springer Spaniel", "Flat-Coated Retriever",
             "Nova Scotia Duck Tolling Retriever", "Cavalier King Charles Spaniel"
         ),
         predispositions = listOf(
@@ -244,7 +244,7 @@ val categoriesRacesEn = listOf(
             "Frequent impulsivity in play",
             "A tenacious streak"
         ),
-        nuanceAnalyse = "Terriers were selected to hunt and confront prey often larger than themselves — which explains their strong temperament, reactivity and tendency not to give up. A high impulsivity or reactivity score is very common in these breeds. This does not mean the dog is \"difficult\", but that his profile calls for an approach suited to his natural energy."
+        nuanceAnalyse = "Terriers were selected to hunt and confront prey often larger than themselves — which explains their strong temperament, reactivity and tendency not to give up. A high impulsivity or reactivity score is very common in these breeds. This does not mean the dog is \"difficult\", but that their profile calls for an approach suited to their natural energy."
     ),
 
     CategorieRace(
@@ -376,7 +376,7 @@ val categoriesRacesDe = listOf(
             "Großes Bedürfnis nach geistiger Auslastung",
             "Ausgeprägte emotionale Sensibilität"
         ),
-        nuanceAnalyse = "Hütehunde wurden darauf gezüchtet, ständig aufmerksam gegenüber ihrer Umgebung zu sein und auf kleinste Signale zu reagieren. Ein hoher Wert bei Reaktivität oder Sensibilität kann daher teilweise ihr grundlegendes Wesen widerspiegeln und nicht nur eine Schwierigkeit, die korrigiert werden muss. Das mindert nicht die Bedeutung, an diesen Achsen zu arbeiten, hilft aber, die Erwartungen einzuordnen und die Methoden anzupassen."
+        nuanceAnalyse = "Hütehunde wurden darauf gezüchtet, ständig aufmerksam gegenüber ihrer Umgebung zu sein und auf kleinste Signale zu reagieren. Ein hoher Wert bei Reaktivität oder Sensibilität kann daher teilweise ihr grundlegendes Wesen widerspiegeln und nicht nur eine Schwierigkeit, die korrigiert werden muss. Das mindert nicht die Bedeutung, an diesen Bereichen zu arbeiten, hilft aber, die Erwartungen einzuordnen und die Methoden anzupassen."
     ),
 
     CategorieRace(
@@ -386,7 +386,7 @@ val categoriesRacesDe = listOf(
         description = "Rassen, die für ihre Geselligkeit und ihren Wunsch zu gefallen bekannt sind.",
         races = listOf(
             "Golden Retriever", "Labrador Retriever", "English Cocker Spaniel",
-            "American Cocker Spaniel", "Springer Spaniel", "Flat Coated Retriever",
+            "American Cocker Spaniel", "Springer Spaniel", "Flat-Coated Retriever",
             "Nova Scotia Duck Tolling Retriever", "Cavalier King Charles Spaniel"
         ),
         predispositions = listOf(
@@ -414,7 +414,7 @@ val categoriesRacesDe = listOf(
             "Häufige Impulsivität beim Spielen",
             "Neigung zur Hartnäckigkeit"
         ),
-        nuanceAnalyse = "Terrier wurden gezüchtet, um zu jagen und sich Beutetieren zu stellen, die oft größer sind als sie selbst – das erklärt ihr starkes Temperament, ihre Reaktivität und ihre Neigung, nicht loszulassen. Ein hoher Wert bei Impulsivität oder Reaktivität ist bei diesen Rassen sehr häufig. Das bedeutet nicht, dass der Hund „schwierig“ ist, sondern dass sein Profil einen Ansatz braucht, der zu seiner natürlichen Energie passt."
+        nuanceAnalyse = "Terrier wurden gezüchtet, um zu jagen und sich Beutetieren zu stellen, die oft größer sind als sie selbst – das erklärt ihr starkes Temperament, ihre Reaktivität und ihre Neigung, nicht loszulassen. Ein hoher Wert bei Impulsivität oder Reaktivität ist bei diesen Rassen sehr häufig. Das bedeutet nicht, dass der Hund „schwierig“ ist, sondern dass das Profil einen Ansatz braucht, der zur natürlichen Energie passt."
     ),
 
     CategorieRace(
@@ -579,7 +579,7 @@ val categoriesRacesEs = listOf(
         races = listOf(
             "Golden retriever", "Labrador retriever", "Cocker spaniel inglés",
             "Cocker spaniel americano", "Springer spaniel", "Flat-coated retriever",
-            "Retriever de Nueva Escocia", "Cavalier King Charles spaniel"
+            "Retriever de Nueva Escocia (duck tolling)", "Cavalier King Charles spaniel"
         ),
         predispositions = listOf(
             "Gran necesidad de apego y de contacto",
@@ -690,7 +690,7 @@ val categoriesRacesEs = listOf(
         description = "Razas enérgicas, con un olfato y una motivación muy desarrollados.",
         races = listOf(
             "Beagle", "Basset hound", "Braco alemán", "Braco de Weimar",
-            "Bretón", "Pointer", "Setter irlandés",
+            "Epagneul bretón", "Pointer", "Setter irlandés",
             "Dálmata", "Rhodesian ridgeback", "Vizsla"
         ),
         predispositions = listOf(

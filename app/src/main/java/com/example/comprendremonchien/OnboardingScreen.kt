@@ -169,7 +169,7 @@ fun OnboardingSlideContent(slide: OnboardingSlide) {
             textAlign = TextAlign.Center)
         if (bienvenue) {
             Spacer(modifier = Modifier.height(18.dp))
-            Text(tr("Mieux le comprendre pour mieux l'accompagner", "Understand them better to support them better", "Ihn besser verstehen, um ihn besser zu begleiten", "Comprenderlo mejor para acompañarlo mejor"),
+            Text(tr("Mieux le comprendre pour mieux l'accompagner", "Understand them better to support them better", "Ihren Hund besser verstehen und besser begleiten", "Comprender mejor a tu perro para acompañarle mejor"),
                 style = styleDoux().copy(fontSize = 18.sp, lineHeight = 25.sp), color = marronTexte(), textAlign = TextAlign.Center)
             Spacer(modifier = Modifier.height(18.dp))
         } else {
@@ -198,7 +198,7 @@ fun OnboardingSlideContent(slide: OnboardingSlide) {
         Spacer(modifier = Modifier.height(if (bienvenue) 28.dp else 16.dp))
 
         if (bienvenue) {
-            Text(tr("Créée par Lauréna Haroy\ncomportementaliste animalier", "Created by Lauréna Haroy\nanimal behaviourist", "Entwickelt von Lauréna Haroy\nVerhaltensberaterin für Tiere", "Creada por Lauréna Haroy\nespecialista en comportamiento animal"),
+            Text(tr("Créée par Lauréna Haroy\ncomportementaliste animalier", "Created by Lauréna Haroy\nanimal behaviorist", "Entwickelt von Lauréna Haroy\nVerhaltensberaterin für Tiere", "Creada por Lauréna Haroy\nespecialista en comportamiento animal"),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

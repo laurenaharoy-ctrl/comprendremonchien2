@@ -58,7 +58,7 @@ object PdfExporter {
 
     fun exporterBilanPdf(context: Context, nomChien: String, analyse: ResultatAnalyse): File {
         val nom = nomChienAffiche(nomChien)
-        val date = SimpleDateFormat(tr("dd MMMM yyyy", "dd MMMM yyyy", "dd. MMMM yyyy", "d 'de' MMMM 'de' yyyy"), Locale.getDefault()).format(Date())
+        val date = SimpleDateFormat(tr("dd MMMM yyyy", "MMMM d, yyyy", "dd. MMMM yyyy", "d 'de' MMMM 'de' yyyy"), Locale.getDefault()).format(Date())
         val couleurPriorite = couleurPourPriorite(analyse.prioriteAction)
         val libellePriorite = libellePourPriorite(analyse.prioriteAction)
 
@@ -71,11 +71,10 @@ object PdfExporter {
         val document = PdfDocument()
         dessineTout(document, nom, date, analyse, couleurPriorite, libellePriorite, totalPages)
 
-        val nomFichierSafe = nom.lowercase(Locale.getDefault())
-            .replace("\\s+".toRegex(), "_")
-            .replace("[^a-z0-9_]+".toRegex(), "")
-
-        val file = File(context.cacheDir, "bilan_${nomFichierSafe.ifBlank { "chien" }}.pdf")
+        val nomFichierSafe = nomFichierSur(nomChien)
+        val prefixe = tr("bilan", "assessment", "einschaetzung", "evaluacion")
+        val repli = tr("chien", "dog", "hund", "perro")
+        val file = File(context.cacheDir, "${prefixe}_${nomFichierSafe.ifBlank { repli }}.pdf")
         FileOutputStream(file).use { document.writeTo(it) }
         document.close()
         return file
@@ -367,7 +366,8 @@ object PdfExporter {
         analyse: ResultatAnalyse, couleurPriorite: Int
     ) {
         val recapText = buildString {
-            append(strPdfRecapProfil(nom, if (isGerman()) analyse.profil.profilType else analyse.profil.profilType.lowercase(Locale.getDefault())))
+            val profilAffiche = if (isGerman()) analyse.profil.profilType else analyse.profil.profilType.lowercase(Locale.getDefault())
+            append(strPdfRecapProfil(nom, profilAffiche))
             append("\n\n")
             append(strPdfRecapSituation(if (isGerman()) strNiveauSituation(analyse.niveauSituation) else strNiveauSituation(analyse.niveauSituation).lowercase(Locale.getDefault())))
             append("\n\n")

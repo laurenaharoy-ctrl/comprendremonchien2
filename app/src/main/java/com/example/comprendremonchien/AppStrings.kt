@@ -14,6 +14,8 @@ import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Psychology
 import androidx.compose.ui.graphics.vector.ImageVector
+import java.text.Normalizer
+import java.util.Locale
 
 // ═══════════════════════════════════════════════════════════
 // DÉTECTION DE LANGUE
@@ -49,6 +51,42 @@ fun <T> trList(fr: T, en: T, de: T, es: T): T = when (appLang()) {
     AppLang.FR -> fr
 }
 
+/** Nom de fichier sûr : minuscules, sans accents, espaces en « _ », [a-z0-9_] uniquement. */
+fun nomFichierSur(nom: String): String {
+    val remplace = nom.lowercase(Locale.ROOT)
+        .replace("ß", "ss")
+        .replace("æ", "ae")
+        .replace("œ", "oe")
+        .replace("ø", "o")
+    val sansAccents = Normalizer.normalize(remplace, Normalizer.Form.NFD)
+        .replace(Regex("\\p{Mn}+"), "")
+    return sansAccents.replace(' ', '_').replace(Regex("[^a-z0-9_]"), "")
+}
+
+/**
+ * Texte de l'hypothèse principale à partir de sa clé (voir QuestionnaireEngine),
+ * dans la langue courante. Clé inconnue ou vide : renvoie [fallback].
+ */
+fun texteHypothesePrincipale(cle: String, fallback: String): String = when (cle) {
+    "physique" -> tr("Les éléments recueillis invitent d'abord à écarter une composante physique avant d'aller plus loin dans l'interprétation comportementale.", "The information collected suggests first ruling out a physical component before going any further in interpreting the behavior.", "Die gesammelten Angaben legen nahe, zuerst eine körperliche Ursache auszuschließen, bevor man die Verhaltensdeutung weiterführt.", "La información recopilada invita primero a descartar un componente físico antes de seguir con la interpretación del comportamiento.")
+    "senior_cognitif" -> tr("Certains signes (désorientation, vocalises nocturnes inexpliquées) peuvent évoquer un déclin cognitif lié à l'âge plutôt qu'un souci purement comportemental.", "Some signs (disorientation, unexplained vocalizing at night) may suggest age-related cognitive changes rather than a purely behavioral issue.", "Manche Anzeichen (Orientierungslosigkeit, unerklärliches nächtliches Bellen oder Winseln) können eher auf einen altersbedingten kognitiven Abbau hinweisen als auf ein reines Verhaltensproblem.", "Algunos signos (desorientación, vocalizaciones nocturnas sin explicación) pueden sugerir un deterioro cognitivo asociado a la edad más que un problema puramente de comportamiento.")
+    "chiot_proprete" -> tr("À moins d'un an, cette malpropreté reflète le plus probablement un apprentissage de la propreté encore en cours plutôt qu'un souci comportemental à corriger.", "Under one year old, this house-soiling most likely reflects house-training still in progress rather than a behavioral issue to correct.", "Unter einem Jahr spiegelt diese Unsauberkeit höchstwahrscheinlich eine noch laufende Erziehung zur Stubenreinheit wider und kein Verhaltensproblem, das korrigiert werden muss.", "Antes del año de edad, hacer sus necesidades dentro de casa refleja muy probablemente un aprendizaje todavía en curso, más que un problema de comportamiento que haya que corregir.")
+    "marquage_habitude" -> tr("Ce marquage semble avoir débuté avant la stérilisation et s'est transformé depuis en habitude acquise plutôt qu'en comportement hormonal.", "This marking seems to have started before neutering/spaying and has since become a learned habit rather than a hormonal behavior.", "Diese Markierung scheint vor der Kastration begonnen zu haben und hat sich seitdem eher zu einer erlernten Gewohnheit als zu einem hormonellen Verhalten entwickelt.", "Este marcaje parece haber empezado antes de la esterilización y desde entonces se ha convertido en un hábito adquirido más que en un comportamiento hormonal.")
+    "male_entier_marquage" -> tr("Chez un mâle entier, cette malpropreté peut correspondre à du marquage territorial plutôt qu'à une malpropreté classique.", "In an intact male, this house-soiling may be territorial marking rather than ordinary house-soiling.", "Bei einem unkastrierten Rüden kann diese Unsauberkeit eher eine Reviermarkierung sein als gewöhnliche Unsauberkeit.", "En un macho sin esterilizar, orinar dentro de casa puede corresponder a un marcaje territorial más que a un problema habitual de limpieza en casa.")
+    "urine_medical" -> tr("Puisque cette malpropreté concerne de l'urine, une cause médicale doit d'abord être écartée avec un vétérinaire.", "Since this house-soiling involves urine, a medical cause should be ruled out first with a veterinarian.", "Da diese Unsauberkeit Urin betrifft, sollte zuerst mit einem Tierarzt eine medizinische Ursache ausgeschlossen werden.", "Como se trata de orina, primero hay que descartar una causa médica con un veterinario.")
+    "separation" -> tr("Les réponses peuvent évoquer une difficulté autour de la gestion de la séparation et de l'absence.", "The responses may suggest difficulty coping with separation and absence.", "Die Antworten können auf Schwierigkeiten im Umgang mit Trennung und Abwesenheit hindeuten.", "Las respuestas pueden sugerir una dificultad para gestionar la separación y la ausencia.")
+    "peur_reactivite" -> tr("Les éléments recueillis suggèrent une sensibilité émotionnelle associée à des réactions marquées face à l'environnement.", "The information collected suggests emotional sensitivity combined with pronounced reactions to the environment.", "Die gesammelten Angaben deuten auf eine emotionale Sensibilität hin, verbunden mit deutlichen Reaktionen auf die Umgebung.", "La información recopilada sugiere una sensibilidad emocional unida a reacciones pronunciadas ante el entorno.")
+    "impulsivite_regulation" -> tr("Les réponses orientent vers une difficulté possible dans la régulation émotionnelle, avec des montées en excitation rapides.", "The responses point toward a possible difficulty in emotional regulation, with rapid spikes in excitement.", "Die Antworten deuten auf mögliche Schwierigkeiten bei der emotionalen Regulation hin, mit schnellen Anstiegen der Erregung.", "Las respuestas apuntan a una posible dificultad de regulación emocional, con subidas rápidas de excitación.")
+    "reactivite_chiens" -> tr("Les réponses peuvent évoquer une réactivité importante dans les interactions avec les autres chiens.", "The responses may suggest significant reactivity in interactions with other dogs.", "Die Antworten können auf eine ausgeprägte Reaktivität im Kontakt mit anderen Hunden hindeuten.", "Las respuestas pueden sugerir una reactividad importante en las interacciones con otros perros.")
+    "reactivite_inconnus" -> tr("Les réponses peuvent évoquer une réactivité importante face aux personnes inconnues.", "The responses may suggest significant reactivity toward strangers.", "Die Antworten können auf eine ausgeprägte Reaktivität gegenüber fremden Menschen hindeuten.", "Las respuestas pueden sugerir una reactividad importante ante personas desconocidas.")
+    "peur" -> tr("Les réponses suggèrent une sensibilité émotionnelle importante. Certains environnements ou situations peuvent être perçus comme plus difficiles à tolérer.", "The responses suggest significant emotional sensitivity. Some environments or situations may be harder to tolerate.", "Die Antworten deuten auf eine hohe emotionale Sensibilität hin. Manche Umgebungen oder Situationen können als schwerer erträglich empfunden werden.", "Las respuestas sugieren una sensibilidad emocional importante. Algunos entornos o situaciones pueden percibirse como más difíciles de tolerar.")
+    "attachement" -> tr("Le profil suggère surtout un besoin de proximité important, avec une autonomie émotionnelle qui paraît encore fragile dans certaines situations.", "The profile mainly suggests a strong need for closeness, with emotional independence that still seems fragile in some situations.", "Das Profil deutet vor allem auf ein großes Bedürfnis nach Nähe hin, mit einer emotionalen Selbstständigkeit, die in manchen Situationen noch nicht gefestigt wirkt.", "El perfil sugiere sobre todo una gran necesidad de cercanía, con una autonomía emocional que todavía parece frágil en algunas situaciones.")
+    "impulsivite" -> tr("Les réponses orientent vers une difficulté possible dans la régulation émotionnelle, avec des montées rapides en excitation.", "The responses point toward a possible difficulty in emotional regulation, with rapid spikes in excitement.", "Die Antworten deuten auf mögliche Schwierigkeiten bei der emotionalen Regulation hin, mit schnellen Anstiegen der Erregung.", "Las respuestas apuntan a una posible dificultad de regulación emocional, con subidas rápidas de excitación.")
+    "reactivite" -> tr("Les éléments recueillis peuvent correspondre à une réactivité accrue face à certains éléments de son environnement.", "The information collected may correspond to increased reactivity to certain triggers in the environment.", "Die gesammelten Angaben können auf eine erhöhte Reaktivität gegenüber bestimmten Reizen in der Umgebung hindeuten.", "La información recopilada puede corresponder a una mayor reactividad ante algunos estímulos del entorno.")
+    "aucune" -> tr("Aucune hypothèse dominante ne se dégage clairement à partir des réponses. Plusieurs facteurs peuvent être impliqués.", "No dominant hypothesis stands out clearly from the responses. Several factors may be involved.", "Aus den Antworten ergibt sich keine klar vorherrschende Hypothese. Mehrere Faktoren können beteiligt sein.", "Ninguna hipótesis destaca claramente a partir de las respuestas. Pueden estar implicados varios factores.")
+    else -> fallback
+}
+
 // ═══════════════════════════════════════════════════════════
 // TEXTES GÉNÉRAUX
 // ═══════════════════════════════════════════════════════════
@@ -60,7 +98,7 @@ fun strBtnDemarrerBilan() = tr("Démarrer le bilan", "Start the assessment", "Ei
 fun strBtnReprendre() = tr("Reprendre le questionnaire", "Resume the questionnaire", "Fragebogen fortsetzen", "Continuar el cuestionario")
 fun strBtnDictionnaire() = tr("Dictionnaire", "Dictionary", "Lexikon", "Diccionario")
 fun strBtnAlimentation() = tr("Alimentation", "Feeding", "Ernährung", "Alimentación")
-fun strBtnCommencer() = tr("Commencer", "Get started", "Los geht’s", "Empezar")
+fun strBtnCommencer() = tr("Commencer", "Get started", "Starten", "Empezar")
 fun strBtnContinuer() = tr("Continuer", "Continue", "Weiter", "Continuar")
 fun strBtnSuivant() = tr("Suivant", "Next", "Weiter", "Siguiente")
 fun strBtnRetour() = tr("Retour", "Back", "Zurück", "Volver")
@@ -89,7 +127,7 @@ fun strScreenFicheComportementale() = tr("Fiche comportementale", "Behavior guid
 fun strScreenAlimentation() = tr("Alimentation", "Feeding", "Ernährung", "Alimentación")
 fun strScreenSignalement() = tr("Signalement", "Report", "Meldung", "Reporte")
 fun strScreenHistorique() = tr("Historique des bilans", "Assessment history", "Verlauf der Einschätzungen", "Historial de evaluaciones")
-fun strScreenDetailBilan() = tr("Détail du bilan", "Assessment detail", "Details der Einschätzung", "Detalle de la evaluación")
+fun strScreenDetailBilan() = tr("Détail du bilan", "Assessment details", "Details der Einschätzung", "Detalle de la evaluación")
 fun strScreenParametres() = tr("Paramètres", "Settings", "Einstellungen", "Ajustes")
 
 // ═══════════════════════════════════════════════════════════
@@ -99,10 +137,10 @@ fun strScreenParametres() = tr("Paramètres", "Settings", "Einstellungen", "Ajus
 fun strIntroKicker() = tr("Avant de commencer", "Before you begin", "Bevor Sie beginnen", "Antes de empezar")
 fun strIntroDuree() = tr("Ce questionnaire vous prendra environ 5 minutes.", "This questionnaire will take about 5 minutes.", "Dieser Fragebogen dauert etwa 5 Minuten.", "Este cuestionario te llevará unos 5 minutos.")
 fun strIntroExplorerKicker() = tr("Ce que vous allez explorer", "What you will explore", "Was Sie erkunden werden", "Lo que vas a explorar")
-fun strIntroExplorer1() = tr("Sa sensibilité émotionnelle", "Emotional sensitivity", "Seine emotionale Sensibilität", "Su sensibilidad emocional")
-fun strIntroExplorer2() = tr("Son besoin d'attachement", "Need for attachment", "Sein Bindungsbedürfnis", "Su necesidad de apego")
-fun strIntroExplorer3() = tr("Sa gestion de l'excitation", "Handling excitement", "Sein Umgang mit Erregung", "Su manejo de la excitación")
-fun strIntroExplorer4() = tr("Sa réactivité à l'environnement", "Reactivity to the environment", "Seine Reaktivität auf die Umgebung", "Su reactividad al entorno")
+fun strIntroExplorer1() = tr("Sa sensibilité émotionnelle", "Emotional sensitivity", "Emotionale Sensibilität", "Su sensibilidad emocional")
+fun strIntroExplorer2() = tr("Son besoin d'attachement", "Need for attachment", "Bindungsbedürfnis", "Su necesidad de apego")
+fun strIntroExplorer3() = tr("Sa gestion de l'excitation", "Handling excitement", "Umgang mit Erregung", "Su manejo de la excitación")
+fun strIntroExplorer4() = tr("Sa réactivité à l'environnement", "Reactivity to the environment", "Reaktivität auf die Umgebung", "Su reactividad al entorno")
 
 // ═══════════════════════════════════════════════════════════
 // QUESTIONNAIRE
@@ -129,18 +167,18 @@ fun strChargementMessages() = trList(
 // ═══════════════════════════════════════════════════════════
 
 fun strResultatKicker() = tr("Votre bilan", "Your assessment", "Ihre Einschätzung", "Tu evaluación")
-fun strResultatTitreBilan(nom: String) = tr("Pour $nom", "For $nom", "Für $nom", "Para $nom")
+fun strResultatTitreBilan(nom: String) = tr("Pour $nom", "For $nom", "Einschätzung: $nom", "Para $nom")
 fun strResultatLecturePrincipale() = tr("Lecture principale", "Main reading", "Wichtigste Deutung", "Lectura principal")
 fun strResultatPriorite(p: String) = tr("Priorité : $p", "Priority: $p", "Priorität: $p", "Prioridad: $p")
 fun strResultatRessent(nom: String) = tr("Ce que ressent probablement $nom", "What $nom is probably feeling", "Was $nom wahrscheinlich fühlt", "Lo que probablemente siente $nom")
 fun strResultatCoupOeil() = tr("En un coup d'œil", "At a glance", "Auf einen Blick", "De un vistazo")
 fun strResultatFacteurs() = tr("Facteurs repérés", "Identified factors", "Erkannte Faktoren", "Factores detectados")
-fun strResultatNiveauSituation() = tr("Niveau de situation", "How serious this is", "Einschätzung der Lage", "Nivel de la situación")
+fun strResultatNiveauSituation() = tr("Niveau de situation", "Overall situation", "Gesamtlage", "Nivel de la situación")
 fun strResultatInquieter() = tr("Faut-il s'inquiéter ?", "Should you be concerned?", "Sollten Sie sich Sorgen machen?", "¿Hay que preocuparse?")
 fun strResultatSePasse() = tr("Ce qui se passe probablement", "What is probably happening", "Was wahrscheinlich geschieht", "Lo que probablemente está pasando")
-fun strResultatLevierPrincipal() = tr("Première piste concrète", "First concrete step", "Ein erster konkreter Ansatz", "Primera pista concreta")
+fun strResultatLevierPrincipal() = tr("Première piste concrète", "First concrete step", "Ein erster konkreter Ansatz", "Primer paso concreto")
 fun strResultatPointAppui() = tr("Le point d'appui principal", "The main thing to build on", "Der wichtigste Ansatzpunkt", "El punto de apoyo principal")
-fun strResultatPourquoi() = tr("Pourquoi est-il comme ça ?", "Why is your dog like this?", "Warum ist er so?", "¿Por qué es así?")
+fun strResultatPourquoi() = tr("Pourquoi est-il comme ça ?", "Why is your dog like this?", "Warum ist Ihr Hund so?", "¿Por qué es así?")
 fun strResultatComprendreAgir() = tr("Comprendre pour mieux agir", "Understand to act more effectively", "Verstehen, um besser zu handeln", "Comprender para actuar mejor")
 fun strResultatChangement() = tr("C'est souvent ici que le changement commence à prendre forme.", "This is often where change begins to take shape.", "Oft beginnt genau hier die Veränderung.", "A menudo es aquí donde el cambio empieza a tomar forma.")
 fun strResultat3Jours() = tr("Les 3 prochains jours", "The next 3 days", "Die nächsten 3 Tage", "Los próximos 3 días")
@@ -149,10 +187,10 @@ fun strResultatAEviter() = tr("À éviter", "To avoid", "Zu vermeiden", "Qué ev
 fun strResultatAObserver() = tr("À observer", "To observe", "Zu beobachten", "Qué observar")
 fun strResultatConseilsComplementaires() = tr("Conseils complémentaires", "Additional advice", "Weitere Tipps", "Consejos complementarios")
 fun strResultatQuandAide() = tr("Quand demander de l'aide", "When to seek help", "Wann Sie Hilfe suchen sollten", "Cuándo pedir ayuda")
-fun strResultatMorsurePro() = tr("Une morsure a été signalée — un accompagnement professionnel est recommandé.", "A bite has been reported — professional support is recommended.", "Es wurde ein Biss gemeldet – eine professionelle Begleitung wird empfohlen.", "Se ha señalado una mordedura: se recomienda el acompañamiento de un profesional.")
+fun strResultatMorsurePro() = tr("Une morsure a été signalée — un accompagnement professionnel est recommandé.", "A bite has been reported — professional support is recommended.", "Es wurde ein Biss gemeldet – eine professionelle Begleitung wird empfohlen.", "Se ha registrado una mordedura: se recomienda el acompañamiento de un profesional.")
 fun strResultatImportant() = tr("Important", "Important", "Wichtig", "Importante")
-fun strResultatDisclaimer() = tr("Ce bilan reste indicatif. Il ne remplace ni un vétérinaire ni un professionnel du comportement.", "This assessment is indicative. It does not replace a vet or a behavior professional.", "Diese Einschätzung ist nur ein Anhaltspunkt. Sie ersetzt weder einen Tierarzt noch eine Fachperson für Verhalten.", "Esta evaluación es solo orientativa. No sustituye a un veterinario ni a un especialista en comportamiento animal.")
-fun strResultatAllerPlusLoin(nom: String) = tr("Pour aller plus loin avec $nom", "Going further with $nom", "Weiterführendes für $nom", "Para ir más lejos con $nom")
+fun strResultatDisclaimer() = tr("Ce bilan reste indicatif. Il ne remplace ni un vétérinaire ni un professionnel du comportement.", "This assessment is for guidance only. It does not replace a vet or a dog behavior consultant.", "Diese Einschätzung dient nur zur Orientierung. Sie ersetzt weder einen Tierarzt noch eine Fachperson für Hundeverhalten.", "Esta evaluación es solo orientativa. No sustituye a un veterinario ni a un especialista en comportamiento animal.")
+fun strResultatAllerPlusLoin(nom: String) = tr("Pour aller plus loin avec $nom", "Going further with $nom", "Weiterführendes: $nom", "Para ir más lejos con $nom")
 fun strResultatFichesComportementales() = tr("Fiches comportementales", "Behavior guides", "Infoblätter zum Verhalten", "Fichas de comportamiento")
 fun strResultatReperes() = tr("Repères alimentation", "Feeding guidelines", "Ernährung auf einen Blick", "Pautas de alimentación")
 fun strResultatARetenir() = tr("À retenir", "Key takeaway", "Das Wichtigste", "Lo esencial")
@@ -166,9 +204,9 @@ fun strResultatPredispositions() = tr("Prédispositions fréquentes dans cette f
 // MORSURE
 // ═══════════════════════════════════════════════════════════
 
-fun strMorsureTitre() = tr("ATTENTION — MORSURE SIGNALÉE", "WARNING — BITE REPORTED", "ACHTUNG – BISS GEMELDET", "ATENCIÓN: MORDEDURA SEÑALADA")
-fun strMorsuTexte(nom: String) = tr("Il y a déjà eu morsure chez $nom. Cette situation ne doit pas être banalisée.", "There has already been a bite involving $nom. This situation should not be taken lightly.", "$nom hat bereits gebissen. Diese Situation sollte nicht verharmlost werden.", "$nom ya ha mordido. Esta situación no debe tomarse a la ligera.")
-fun strMorsuConseil() = tr("Un accompagnement par un professionnel du comportement est fortement recommandé.", "Support from a behavior professional is strongly recommended.", "Eine Begleitung durch eine Fachperson für Verhalten wird dringend empfohlen.", "Se recomienda encarecidamente el acompañamiento de un especialista en comportamiento animal.")
+fun strMorsureTitre() = tr("ATTENTION — MORSURE SIGNALÉE", "WARNING — BITE REPORTED", "ACHTUNG – BISS GEMELDET", "ATENCIÓN: MORDEDURA REGISTRADA")
+fun strMorsuTexte(nom: String) = tr("Il y a déjà eu morsure chez $nom. Cette situation ne doit pas être banalisée.", "$nom has already bitten someone. This situation should not be taken lightly.", "$nom hat bereits gebissen. Diese Situation sollte nicht verharmlost werden.", "$nom ya ha mordido. Esta situación no debe tomarse a la ligera.")
+fun strMorsuConseil() = tr("Un accompagnement par un professionnel du comportement est fortement recommandé.", "Support from a dog behavior consultant is strongly recommended.", "Eine Begleitung durch eine Fachperson für Hundeverhalten wird dringend empfohlen.", "Se recomienda encarecidamente el acompañamiento de un especialista en comportamiento animal.")
 
 // ═══════════════════════════════════════════════════════════
 // DICTIONNAIRE COMPORTEMENTAL
@@ -197,7 +235,7 @@ fun strAlimSousTitre() = tr("Repères pratiques pour nourrir votre chien sereine
 fun strAlimARetenirKicker() = tr("À retenir d'abord", "Keep in mind first", "Zuerst das Wichtigste", "Lo esencial primero")
 fun strAlimRetenir1() = tr("Tout changement alimentaire doit être progressif.", "Any dietary change must be gradual.", "Jede Futterumstellung muss schrittweise erfolgen.", "Todo cambio de alimentación debe ser progresivo.")
 fun strAlimRetenir2() = tr("Même un aliment banal pour l'humain peut être inadapté pour le chien.", "Even a food that seems harmless to humans may be unsuitable for dogs.", "Selbst ein für Menschen alltägliches Lebensmittel kann für Hunde ungeeignet sein.", "Incluso un alimento común para las personas puede no ser adecuado para el perro.")
-fun strAlimRetenir3() = tr("En cas d'ingestion suspecte ou de symptômes, la prudence passe avant l'attente.", "If your dog may have swallowed something harmful or shows symptoms, act with caution rather than wait.", "Bei verdächtiger Aufnahme oder Symptomen gilt: lieber vorsichtig als abwarten.", "Ante una ingestión sospechosa o síntomas, más vale prevenir que esperar.")
+fun strAlimRetenir3() = tr("En cas d'ingestion suspecte ou de symptômes, la prudence passe avant l'attente.", "If your dog may have swallowed something harmful or shows symptoms, don't wait — err on the side of caution.", "Bei verdächtiger Aufnahme oder Symptomen gilt: nicht abwarten, sondern vorsichtig handeln.", "Ante una ingestión sospechosa o síntomas, no esperes: actúa con prudencia.")
 fun strAlimImportant() = tr("Important", "Important", "Wichtig", "Importante")
 fun strAlimDisclaimer() = tr("Ce guide donne des repères généraux. Il ne remplace pas un vétérinaire.", "This guide provides general guidance. It does not replace a vet.", "Dieser Leitfaden gibt allgemeine Anhaltspunkte. Er ersetzt keinen Tierarzt.", "Esta guía ofrece pautas generales. No sustituye a un veterinario.")
 fun strAlimRappel() = tr("En cas de symptômes ou d'ingestion douteuse, privilégiez un avis vétérinaire.", "If symptoms appear or you suspect your dog has eaten something harmful, seek veterinary advice.", "Bei Symptomen oder fraglicher Aufnahme holen Sie lieber tierärztlichen Rat ein.", "Ante síntomas o una ingestión dudosa, consulta preferentemente a un veterinario.")
@@ -227,43 +265,43 @@ fun strParamsAProposTexte() = tr("Développée avec soin pour aider les maîtres
 fun strHistoriqueAucun() = tr("Aucun bilan sauvegardé pour l'instant.", "No saved assessments yet.", "Noch keine gespeicherte Einschätzung.", "Todavía no hay evaluaciones guardadas.")
 fun strHistoriqueNbBilans(n: Int) = tr(
     if (n > 1) "$n bilans sauvegardés" else "$n bilan sauvegardé",
-    if (n > 1) "$n saved assessments" else "$n saved assessment",
-    if (n > 1) "$n gespeicherte Einschätzungen" else "$n gespeicherte Einschätzung",
-    if (n > 1) "$n evaluaciones guardadas" else "$n evaluación guardada"
+    if (n != 1) "$n saved assessments" else "$n saved assessment",
+    if (n != 1) "$n gespeicherte Einschätzungen" else "$n gespeicherte Einschätzung",
+    if (n != 1) "$n evaluaciones guardadas" else "$n evaluación guardada"
 )
 fun strHistoriqueVideTexte() = tr("Les bilans réalisés apparaîtront ici automatiquement après chaque questionnaire complété.", "Completed assessments will appear here automatically after each questionnaire.", "Ihre Einschätzungen erscheinen hier automatisch nach jedem abgeschlossenen Fragebogen.", "Las evaluaciones aparecerán aquí automáticamente después de cada cuestionario completado.")
 fun strHistoriqueSupprimerTitre() = tr("Supprimer ce bilan ?", "Delete this assessment?", "Diese Einschätzung löschen?", "¿Eliminar esta evaluación?")
-fun strHistoriqueSupprimerTexte(nom: String, date: String) = tr("Le bilan de $nom du $date sera supprimé définitivement.", "The assessment for $nom on $date will be permanently deleted.", "Die Einschätzung von $nom vom $date wird endgültig gelöscht.", "La evaluación de $nom del $date se eliminará definitivamente.")
+fun strHistoriqueSupprimerTexte(nom: String, date: String) = tr("Le bilan de $nom du $date sera supprimé définitivement.", "The assessment for $nom on $date will be permanently deleted.", "Die Einschätzung ($nom, $date) wird endgültig gelöscht.", "La evaluación de $nom del $date se eliminará definitivamente.")
 fun strHistoriqueSupprimerToutTitre() = tr("Supprimer tout l'historique ?", "Delete all history?", "Gesamten Verlauf löschen?", "¿Eliminar todo el historial?")
 fun strHistoriqueSupprimerToutTexte() = tr("Cette action est irréversible. Tous les bilans sauvegardés seront supprimés définitivement.", "This action cannot be undone. All saved assessments will be permanently deleted.", "Diese Aktion kann nicht rückgängig gemacht werden. Alle gespeicherten Einschätzungen werden endgültig gelöscht.", "Esta acción no se puede deshacer. Todas las evaluaciones guardadas se eliminarán definitivamente.")
 fun strHistoriqueDetailKicker() = tr("Bilan sauvegardé", "Saved assessment", "Gespeicherte Einschätzung", "Evaluación guardada")
 fun strHistoriqueSynthese() = tr("Synthèse", "Summary", "Zusammenfassung", "Resumen")
 fun strHistoriqueCarte() = tr("Carte du profil", "Profile card", "Profilkarte", "Tarjeta del perfil")
 fun strHistoriqueLecture() = tr("Lecture principale", "Main reading", "Wichtigste Deutung", "Lectura principal")
-fun strHistoriquePiste() = tr("Première piste concrète", "First concrete step", "Ein erster konkreter Ansatz", "Primera pista concreta")
+fun strHistoriquePiste() = tr("Première piste concrète", "First concrete step", "Ein erster konkreter Ansatz", "Primer paso concreto")
 fun strHistoriqueRappelKicker() = tr("Rappel", "Reminder", "Zur Erinnerung", "Recuerda")
-fun strHistoriqueRappelTexte() = tr("Ce bilan est un enregistrement indicatif. La situation de votre chien peut avoir évolué depuis.", "This assessment is an indicative record. Your dog's situation may have changed since then.", "Diese Einschätzung ist eine unverbindliche Momentaufnahme. Die Situation Ihres Hundes kann sich seitdem verändert haben.", "Esta evaluación es un registro orientativo. La situación de tu perro puede haber cambiado desde entonces.")
+fun strHistoriqueRappelTexte() = tr("Ce bilan est un enregistrement indicatif. La situation de votre chien peut avoir évolué depuis.", "This saved assessment is for guidance only. Your dog's situation may have changed since then.", "Diese Einschätzung ist eine Momentaufnahme und dient nur zur Orientierung. Die Situation Ihres Hundes kann sich seitdem verändert haben.", "Esta evaluación es un registro orientativo. La situación de tu perro puede haber cambiado desde entonces.")
 
 // ═══════════════════════════════════════════════════════════
 // FEEDBACK
 // ═══════════════════════════════════════════════════════════
 
 fun strFeedbackKicker() = tr("Signalement", "Report", "Meldung", "Reporte")
-fun strFeedbackTitre() = tr("Quelque chose ne va pas ?", "Something wrong?", "Stimmt etwas nicht?", "¿Algo no funciona?")
-fun strFeedbackSousTitre() = tr("Votre retour est précieux. Décrivez le problème ou la suggestion et nous en tiendrons compte.", "Your feedback is valuable. Describe the issue or suggestion and we will take it into account.", "Ihre Rückmeldung ist wertvoll. Beschreiben Sie das Problem oder Ihren Vorschlag, und wir werden ihn berücksichtigen.", "Tu opinión es valiosa. Describe el problema o la sugerencia y la tendremos en cuenta.")
+fun strFeedbackTitre() = tr("Quelque chose ne va pas ?", "Is something wrong?", "Stimmt etwas nicht?", "¿Algo no va bien?")
+fun strFeedbackSousTitre() = tr("Votre retour est précieux. Décrivez le problème ou la suggestion et nous en tiendrons compte.", "Your feedback is valuable. Describe the issue or suggestion and we will take it into account.", "Ihre Rückmeldung ist wertvoll. Beschreiben Sie das Problem oder Ihren Vorschlag, und wir werden ihn berücksichtigen.", "Tus comentarios son valiosos. Describe el problema o la sugerencia y la tendremos en cuenta.")
 fun strFeedbackTypeKicker() = tr("Type de signalement", "Report type", "Art der Meldung", "Tipo de reporte")
 fun strFeedbackEcranKicker() = tr("Écran concerné", "Affected screen", "Betroffener Bildschirm", "Pantalla afectada")
 fun strFeedbackDescriptionKicker() = tr("Description", "Description", "Beschreibung", "Descripción")
 fun strFeedbackDescriptionTexte() = tr("Décrivez le problème ou votre suggestion avec le plus de détails possible.", "Describe the issue or your suggestion in as much detail as possible.", "Beschreiben Sie das Problem oder Ihren Vorschlag so genau wie möglich.", "Describe el problema o tu sugerencia con el mayor detalle posible.")
-fun strFeedbackPlaceholder() = tr("Ex. : Sur l'écran résultat, le bouton PDF ne fonctionne pas…", "E.g.: On the results screen, the PDF button doesn't work…", "z. B.: Auf dem Ergebnisbildschirm funktioniert die Schaltfläche PDF nicht…", "Ej.: En la pantalla de resultados, el botón PDF no funciona…")
+fun strFeedbackPlaceholder() = tr("Ex. : Sur l'écran résultat, le bouton PDF ne fonctionne pas…", "E.g.: On the results screen, the PDF button doesn't work…", "z. B.: Auf dem Ergebnisbildschirm funktioniert die „PDF“-Schaltfläche nicht…", "Ej.: En la pantalla de resultados, el botón PDF no funciona…")
 fun strFeedbackDetailsHint() = tr("Ajoutez quelques détails pour nous aider à comprendre.", "Add a few details to help us understand.", "Fügen Sie ein paar Details hinzu, damit wir es besser verstehen.", "Añade algunos detalles para ayudarnos a entender.")
 fun strFeedbackHintCategorie() = tr("Choisissez une catégorie", "Choose a category", "Wählen Sie eine Kategorie", "Elige una categoría")
 fun strFeedbackHintMessage() = tr("rédigez un message", "write a message", "schreiben Sie eine Nachricht", "escribe un mensaje")
 fun strFeedbackHintEt() = tr(" et ", " and ", " und ", " y ")
-fun strFeedbackHintPour() = tr(" pour envoyer.", " to send.", " zum Senden.", " para enviar.")
+fun strFeedbackHintPour() = tr(" pour envoyer.", " to send.", ", um sie zu senden.", " para enviar.")
 fun strFeedbackConfidentialiteKicker() = tr("Confidentialité", "Privacy", "Datenschutz", "Privacidad")
 fun strFeedbackConfidentialiteTexte() = tr("Votre signalement est envoyé par email directement depuis votre application. Aucune donnée personnelle n'est collectée automatiquement.", "Your report is sent by email directly from your app. No personal data is collected automatically.", "Ihre Meldung wird direkt aus Ihrer App per E-Mail gesendet. Es werden keine personenbezogenen Daten automatisch erhoben.", "Tu reporte se envía por correo electrónico directamente desde tu aplicación. No se recopila automáticamente ningún dato personal.")
-fun strFeedbackMerciTitre() = tr("Merci pour votre retour !", "Thank you for your feedback!", "Danke für Ihre Rückmeldung!", "¡Gracias por tu opinión!")
+fun strFeedbackMerciTitre() = tr("Merci pour votre retour !", "Thank you for your feedback!", "Danke für Ihre Rückmeldung!", "¡Gracias por tus comentarios!")
 fun strFeedbackMerciTexte() = tr("Votre message a bien été transmis. Il contribuera à améliorer l'application.", "Your message has been sent. It will help improve the app.", "Ihre Nachricht wurde gesendet. Sie hilft, die App zu verbessern.", "Tu mensaje se ha enviado correctamente. Ayudará a mejorar la aplicación.")
 fun strFeedbackAucuneAppliEmail() = tr("Aucune application email trouvée sur cet appareil.", "No email app found on this device.", "Auf diesem Gerät wurde keine E-Mail-App gefunden.", "No se encontró ninguna aplicación de correo en este dispositivo.")
 
@@ -277,64 +315,64 @@ fun strOnboardingPasser() = tr("Passer", "Skip", "Überspringen", "Omitir")
 // NOTIFICATIONS
 // ═══════════════════════════════════════════════════════════
 
-fun strNotifChannelNom() = tr("Rappels bilan", "Assessment reminders", "Erinnerungen an die Einschätzung", "Recordatorios de evaluación")
+fun strNotifChannelNom() = tr("Rappels bilan", "Assessment reminders", "Erinnerungen zur Einschätzung", "Recordatorios de evaluación")
 fun strNotifChannelDesc() = tr("Rappels pour refaire le bilan de votre chien", "Reminders to redo your dog's assessment", "Erinnerungen, die Einschätzung Ihres Hundes zu wiederholen", "Recordatorios para repetir la evaluación de tu perro")
 fun strNotifTitre() = tr("Et si vous refaisiez le bilan ?", "Time for a new assessment?", "Zeit für eine neue Einschätzung?", "¿Y si repites la evaluación?")
-fun strNotifTexte(nom: String) = tr("Beaucoup de choses peuvent avoir évolué pour $nom 🐾", "A lot may have changed for $nom 🐾", "Bei $nom kann sich viel verändert haben 🐾", "Muchas cosas pueden haber cambiado para $nom 🐾")
+fun strNotifTexte(nom: String) = tr("Beaucoup de choses peuvent avoir évolué pour $nom 🐾", "A lot may have changed for $nom 🐾", "$nom: Vieles kann sich verändert haben 🐾", "Muchas cosas pueden haber cambiado para $nom 🐾")
 
 // ═══════════════════════════════════════════════════════════
 // TEXTE PARTAGÉ
 // ═══════════════════════════════════════════════════════════
 
-fun strPartageTitre(nom: String) = tr("Bilan émotionnel pour $nom", "Emotional assessment for $nom", "Emotionale Einschätzung für $nom", "Evaluación emocional de $nom")
+fun strPartageTitre(nom: String) = tr("Bilan émotionnel pour $nom", "Emotional assessment for $nom", "Emotionale Einschätzung: $nom", "Evaluación emocional de $nom")
 fun strPartageHypothese() = tr("Hypothèse :", "Hypothesis:", "Hypothese:", "Hipótesis:")
 fun strPartagePriorite() = tr("Priorité :", "Priority:", "Priorität:", "Prioridad:")
-fun strPartageScores() = tr("Scores :", "Scores:", "Werte:", "Puntuaciones:")
+fun strPartageScores() = tr("Scores :", "Scores:", "Punktwerte:", "Puntuaciones:")
 fun strPartageSensibilite(v: String) = tr("Sensibilité : $v", "Sensitivity: $v", "Sensibilität: $v", "Sensibilidad: $v")
 fun strPartageAttachement(v: String) = tr("Attachement : $v", "Attachment: $v", "Bindung: $v", "Apego: $v")
 fun strPartageImpulsivite(v: String) = tr("Impulsivité : $v", "Impulsivity: $v", "Impulsivität: $v", "Impulsividad: $v")
 fun strPartageReactivite(v: String) = tr("Réactivité : $v", "Reactivity: $v", "Reaktivität: $v", "Reactividad: $v")
-fun strPartageIndicatif() = tr("⚠️ Bilan indicatif", "⚠️ Indicative assessment", "⚠️ Unverbindliche Einschätzung", "⚠️ Evaluación orientativa")
+fun strPartageIndicatif() = tr("⚠️ Bilan indicatif", "⚠️ Assessment for guidance only", "⚠️ Orientierende Einschätzung", "⚠️ Evaluación orientativa")
 
 // ═══════════════════════════════════════════════════════════
 // PDF
 // ═══════════════════════════════════════════════════════════
 
 fun strPdfBilanEmotionnel() = tr("Bilan émotionnel", "Emotional assessment", "Emotionale Einschätzung", "Evaluación emocional")
-fun strPdfFooter() = tr("Comprendre mon chien  •  Bilan émotionnel indicatif", "Understanding My Dog  •  Indicative emotional assessment", "Meinen Hund verstehen  •  Unverbindliche emotionale Einschätzung", "Comprender a mi perro  •  Evaluación emocional orientativa")
+fun strPdfFooter() = tr("Comprendre mon chien  •  Bilan émotionnel indicatif", "Understanding My Dog  •  Emotional assessment for guidance only", "Meinen Hund verstehen  •  Orientierende emotionale Einschätzung", "Comprender a mi perro  •  Evaluación emocional orientativa")
 fun strPdfPage(n: Int, total: Int = 4) = tr("Page $n / $total", "Page $n / $total", "Seite $n / $total", "Página $n / $total")
 fun strPdf4Axes() = tr("Les 4 dimensions", "The 4 dimensions", "Die 4 Dimensionen", "Las 4 dimensiones")
-fun strPdfHypothese() = tr("Hypothèse de lecture", "Possible reading", "Mögliche Deutung", "Hipótesis de lectura")
+fun strPdfHypothese() = tr("Hypothèse de lecture", "Working hypothesis", "Arbeitshypothese", "Hipótesis de trabajo")
 fun strPdfSePasse() = tr("Ce qui se passe probablement", "What is probably happening", "Was wahrscheinlich geschieht", "Lo que probablemente está pasando")
 fun strPdfFacteurs() = tr("Facteurs repérés", "Identified factors", "Erkannte Faktoren", "Factores detectados")
 fun strPdfAggravants() = tr("Ce qui peut aggraver", "What may make things worse", "Was die Lage verschlimmern kann", "Lo que puede empeorar la situación")
 fun strPdfProtecteurs() = tr("Ce qui protège déjà", "What is already helping", "Was bereits schützt", "Lo que ya protege")
-fun strPdfPlanAction(nom: String) = tr("Plan d'action pour $nom", "Action plan for $nom", "Aktionsplan für $nom", "Plan de acción para $nom")
+fun strPdfPlanAction(nom: String) = tr("Plan d'action pour $nom", "Action plan for $nom", "Aktionsplan: $nom", "Plan de acción para $nom")
 fun strPdfLevier() = tr("Premier levier utile", "First useful step", "Erster hilfreicher Schritt", "Primer paso útil")
 fun strPdfProchainsJours() = tr("Les prochains jours", "The coming days", "Die nächsten Tage", "Los próximos días")
 fun strPdfConseils() = tr("Conseils complémentaires", "Additional advice", "Weitere Tipps", "Consejos complementarios")
 fun strPdfARetenir() = tr("À retenir", "Key takeaway", "Das Wichtigste", "Lo esencial")
 fun strPdfConclusion() = tr("Conclusion", "Conclusion", "Fazit", "Conclusión")
-fun strPdfConclusionTexte(nom: String) = tr("L'objectif n'est pas d'étiqueter $nom, mais d'aider à mieux lire ce qui se passe et à avancer de manière plus adaptée, plus concrète et plus rassurante.", "The goal is not to label $nom, but to help read the situation more clearly and move forward in a more suitable, concrete and reassuring way.", "Ziel ist es nicht, $nom ein Etikett aufzudrücken, sondern besser zu verstehen, was geschieht, und auf eine passendere, konkretere und beruhigendere Weise voranzukommen.", "El objetivo no es etiquetar a $nom, sino ayudar a entender mejor lo que pasa y avanzar de forma más adecuada, más concreta y más tranquilizadora.")
-fun strPdfDisclaimer() = tr("Ce bilan est indicatif. Il ne remplace pas l'avis d'un vétérinaire ni d'un professionnel du comportement animal. Il peut servir de base de discussion lors d'une consultation.", "This assessment is indicative. It does not replace the advice of a vet or an animal behavior professional. It can be used as a basis for discussion during a consultation.", "Diese Einschätzung ist unverbindlich. Sie ersetzt nicht den Rat eines Tierarztes oder einer Fachperson für Tierverhalten. Sie kann als Gesprächsgrundlage bei einer Beratung dienen.", "Esta evaluación es orientativa. No sustituye la opinión de un veterinario ni de un especialista en comportamiento animal. Puede servir como base de conversación en una consulta.")
+fun strPdfConclusionTexte(nom: String) = tr("L'objectif n'est pas d'étiqueter $nom, mais d'aider à mieux lire ce qui se passe et à avancer de manière plus adaptée, plus concrète et plus rassurante.", "The goal is not to label $nom, but to help read the situation more clearly and move forward in a more suitable, concrete and reassuring way.", "$nom soll kein Etikett bekommen; Ziel ist es vielmehr, besser zu verstehen, was geschieht, und auf eine passendere, konkretere und beruhigendere Weise voranzukommen.", "El objetivo no es etiquetar a $nom, sino ayudar a entender mejor lo que pasa y avanzar de forma más adecuada, más concreta y más tranquilizadora.")
+fun strPdfDisclaimer() = tr("Ce bilan est indicatif. Il ne remplace pas l'avis d'un vétérinaire ni d'un professionnel du comportement animal. Il peut servir de base de discussion lors d'une consultation.", "This assessment is for guidance only. It does not replace the advice of a vet or a dog behavior consultant. It can be used as a basis for discussion during a consultation.", "Diese Einschätzung dient nur zur Orientierung. Sie ersetzt nicht den Rat eines Tierarztes oder einer Fachperson für Hundeverhalten. Sie kann als Gesprächsgrundlage bei einer Beratung dienen.", "Esta evaluación es orientativa. No sustituye la opinión de un veterinario ni de un especialista en comportamiento animal. Puede servir como base de conversación en una consulta.")
 fun strPdfGenereAuto() = tr("Document généré automatiquement", "Automatically generated document", "Automatisch erstelltes Dokument", "Documento generado automáticamente")
 fun strPdfRetrouvez() = tr("Retrouvez l'application pour suivre l'évolution de votre chien.", "Use the app to track your dog's progress.", "Nutzen Sie die App, um die Entwicklung Ihres Hundes zu verfolgen.", "Usa la aplicación para seguir la evolución de tu perro.")
 fun strPdfAcceder() = tr("Consultations : laurenaharoy.com", "Scan the QR code to open the app", "QR-Code scannen, um die App zu öffnen", "Escanea el código QR para acceder a la aplicación")
-fun strPdfMorsuTexte() = tr("Une morsure a été signalée lors de ce bilan. Un accompagnement professionnel est recommandé pour évaluer la situation et sécuriser le quotidien.", "A bite was reported during this assessment. Professional support is recommended to evaluate the situation and make daily life safer.", "Bei dieser Einschätzung wurde ein Biss gemeldet. Eine professionelle Begleitung wird empfohlen, um die Situation zu beurteilen und den Alltag sicherer zu machen.", "Se ha señalado una mordedura en esta evaluación. Se recomienda el acompañamiento de un profesional para valorar la situación y hacer el día a día más seguro.")
+fun strPdfMorsuTexte() = tr("Une morsure a été signalée lors de ce bilan. Un accompagnement professionnel est recommandé pour évaluer la situation et sécuriser le quotidien.", "A bite was reported during this assessment. Professional support is recommended to evaluate the situation and make daily life safer.", "Bei dieser Einschätzung wurde ein Biss gemeldet. Eine professionelle Begleitung wird empfohlen, um die Situation zu beurteilen und den Alltag sicherer zu machen.", "Se ha registrado una mordedura en esta evaluación. Se recomienda el acompañamiento de un profesional para valorar la situación y hacer el día a día más seguro.")
 fun strPdfEnUnCoup() = tr("En un coup d'œil", "At a glance", "Auf einen Blick", "De un vistazo")
-fun strPdfAxePrincipal() = tr("Axe principal", "Main axis", "Hauptachse", "Eje principal")
+fun strPdfAxePrincipal() = tr("Axe principal", "Main dimension", "Hauptbereich", "Dimensión principal")
 fun strPdfSituation() = tr("Situation", "Situation", "Situation", "Situación")
 fun strPdfBesoin() = tr("Besoin principal", "Main need", "Hauptbedürfnis", "Necesidad principal")
 fun strPdfAide() = tr("Aide à envisager", "Support to consider", "Mögliche Unterstützung", "Ayuda a considerar")
-fun strPdfProfil(nom: String) = tr("Profil de $nom", "$nom's profile", "Profil von $nom", "Perfil de $nom")
-fun strPdfAideComportementalisteRec() = tr("Comportementaliste recommandé", "Behavior consultant recommended", "Verhaltensberatung empfohlen", "Especialista recomendado")
-fun strPdfAideProRapide() = tr("Professionnel rapidement", "See a professional soon", "Zeitnah Fachperson hinzuziehen", "Profesional pronto")
+fun strPdfProfil(nom: String) = tr("Profil de $nom", "$nom's profile", "Profil: $nom", "Perfil de $nom")
+fun strPdfAideComportementalisteRec() = tr("Comportementaliste recommandé", "Behavior consultant recommended", "Verhaltensberater empfohlen", "Especialista en comportamiento recomendado")
+fun strPdfAideProRapide() = tr("Professionnel rapidement", "See a professional soon", "Zeitnah Fachperson hinzuziehen", "Consultar pronto a un profesional")
 fun strPdfAideComportementaliste() = tr("Comportementaliste", "Behavior consultant", "Verhaltensberater", "Especialista en comportamiento")
 fun strPdfAideEducateur() = tr("Éducateur canin", "Dog trainer", "Hundetrainer", "Adiestrador canino")
 fun strPdfAideEducateurBesoin() = tr("Éducateur canin si besoin", "Dog trainer if needed", "Hundetrainer bei Bedarf", "Adiestrador canino si hace falta")
-fun strPdfRecapProfil(nom: String, profil: String) = tr("$nom présente surtout un profil $profil.", "$nom primarily shows a $profil profile.", "$nom zeigt vor allem ein Profil „$profil“.", "$nom muestra sobre todo un perfil «$profil».")
+fun strPdfRecapProfil(nom: String, profil: String) = tr("$nom présente surtout un profil $profil.", "$nom's profile is mainly: $profil.", "$nom zeigt vor allem ein Profil „$profil“.", "$nom muestra sobre todo un perfil «$profil».")
 fun strPdfRecapSituation(s: String) = tr("Situation : $s.", "Situation: $s.", "Situation: $s.", "Situación: $s.")
-fun strPdfRecapAxe(a: String) = tr("Axe principal : $a.", "Main axis: $a.", "Hauptachse: $a.", "Eje principal: $a.")
+fun strPdfRecapAxe(a: String) = tr("Axe principal : $a.", "Main dimension: $a.", "Hauptbereich: $a.", "Dimensión principal: $a.")
 
 // ═══════════════════════════════════════════════════════════
 // PRIORITÉS / NIVEAUX
@@ -342,22 +380,22 @@ fun strPdfRecapAxe(a: String) = tr("Axe principal : $a.", "Main axis: $a.", "Hau
 
 fun strPrioriteAction(p: PrioriteAction) = when (p) {
     PrioriteAction.FAIBLE -> tr("Faible", "Low", "Gering", "Baja")
-    PrioriteAction.MODEREE -> tr("Modérée", "Moderate", "Mäßig", "Moderada")
+    PrioriteAction.MODEREE -> tr("Modérée", "Moderate", "Mittel", "Moderada")
     PrioriteAction.ELEVEE -> tr("Élevée", "High", "Hoch", "Alta")
     PrioriteAction.URGENTE -> tr("Urgente", "Urgent", "Dringend", "Urgente")
 }
 
 fun strNiveauAxe(n: NiveauAxe) = when (n) {
-    NiveauAxe.PEU_MARQUE -> tr("Peu marqué", "Mild", "Wenig ausgeprägt", "Poco marcado")
+    NiveauAxe.PEU_MARQUE -> tr("Peu marqué", "Mild", "Wenig ausgeprägt", "Poco pronunciado")
     NiveauAxe.A_SURVEILLER -> tr("À surveiller", "Worth watching", "Zu beobachten", "A vigilar")
-    NiveauAxe.MARQUE -> tr("Marqué", "Marked", "Ausgeprägt", "Marcado")
-    NiveauAxe.TRES_MARQUE -> tr("Très marqué", "Very marked", "Stark ausgeprägt", "Muy marcado")
+    NiveauAxe.MARQUE -> tr("Marqué", "Pronounced", "Ausgeprägt", "Pronunciado")
+    NiveauAxe.TRES_MARQUE -> tr("Très marqué", "Very pronounced", "Stark ausgeprägt", "Muy pronunciado")
 }
 
 fun strNiveauSituation(n: NiveauSituation) = when (n) {
     NiveauSituation.STABLE -> tr("Stable", "Stable", "Stabil", "Estable")
-    NiveauSituation.A_TRAVAILLER -> tr("À travailler", "To work on", "Handlungsbedarf", "Por trabajar")
-    NiveauSituation.SENSIBLE -> tr("Sensible", "Sensitive", "Heikel", "Delicada")
+    NiveauSituation.A_TRAVAILLER -> tr("À travailler", "Needs attention", "Zu verbessern", "Por trabajar")
+    NiveauSituation.SENSIBLE -> tr("Sensible", "Delicate", "Heikel", "Delicada")
 }
 
 fun strLibelleAxe(axe: Axe) = when (axe) {
@@ -423,7 +461,7 @@ fun strCategoriesSignalement(): List<CategorieSignalement> {
             CategorieSignalement("autre", "Sonstiges", "Alles, was in keine der obigen Kategorien passt.", Icons.Rounded.MoreHoriz)
         ),
         listOf(
-            CategorieSignalement("bug", "Error / Problema técnico", "La aplicación se cierra, un botón no funciona, una pantalla se queda bloqueada…", Icons.Rounded.BugReport),
+            CategorieSignalement("bug", "Error / Problema técnico", "La aplicación se bloquea o se cierra inesperadamente, un botón no funciona, una pantalla se queda bloqueada…", Icons.Rounded.BugReport),
             CategorieSignalement("contenu", "Contenido incorrecto", "Una información parece errónea, un texto no se entiende…", Icons.Rounded.HelpOutline),
             CategorieSignalement("suggestion", "Sugerencia", "Una idea para mejorar la aplicación o añadir una función…", Icons.Rounded.Lightbulb),
             CategorieSignalement("autre", "Otro", "Todo lo que no encaja en las categorías anteriores.", Icons.Rounded.MoreHoriz)
@@ -435,7 +473,7 @@ fun strCategoriesSignalement(): List<CategorieSignalement> {
 // FORMAT DATE HISTORIQUE
 // ═══════════════════════════════════════════════════════════
 
-fun strDateFormatHistorique() = tr("dd MMMM yyyy 'à' HH'h'mm", "MMMM dd, yyyy 'at' HH:mm", "dd. MMMM yyyy 'um' HH:mm", "d 'de' MMMM 'de' yyyy, HH:mm")
+fun strDateFormatHistorique() = tr("dd MMMM yyyy 'à' HH'h'mm", "MMMM d, yyyy 'at' h:mm a", "dd. MMMM yyyy 'um' HH:mm", "d 'de' MMMM 'de' yyyy, HH:mm")
 
 // ═══════════════════════════════════════════════════════════
 // CONTENT DESCRIPTIONS
@@ -445,9 +483,9 @@ fun strContentDescRetour() = tr("Retour", "Back", "Zurück", "Volver")
 fun strContentDescHistorique() = tr("Historique des bilans", "Assessment history", "Verlauf der Einschätzungen", "Historial de evaluaciones")
 fun strContentDescParametres() = tr("Paramètres", "Settings", "Einstellungen", "Ajustes")
 fun strContentDescSignalement() = tr("Signaler un problème", "Report an issue", "Ein Problem melden", "Reportar un problema")
-fun strContentDescMorsure() = tr("Morsure signalée", "Bite reported", "Biss gemeldet", "Mordedura señalada")
+fun strContentDescMorsure() = tr("Morsure signalée", "Bite reported", "Biss gemeldet", "Mordedura registrada")
 fun strContentDescSupprimer() = tr("Supprimer", "Delete", "Löschen", "Eliminar")
-fun strContentDescLogo() = tr("Logo Comprendre mon chien", "Understanding My Dog logo", "Logo Meinen Hund verstehen", "Logotipo de Comprender a mi perro")
+fun strContentDescLogo() = tr("Logo Comprendre mon chien", "Understanding My Dog logo", "Logo „Meinen Hund verstehen“", "Logotipo de Comprender a mi perro")
 
 // ═══════════════════════════════════════════════════════════
 // CHOOSERS PARTAGE
@@ -462,17 +500,17 @@ fun strSignalementChooser() = tr("Envoyer le signalement", "Send report", "Meldu
 // ═══════════════════════════════════════════════════════════
 
 fun strResumeEmotionnel(axe: Axe) = when (axe) {
-    Axe.PEUR -> tr("Sensible et facilement impacté par son environnement", "Sensitive and easily affected by the environment", "Sensibel und leicht von seiner Umgebung beeinflusst", "Sensible y fácilmente afectado por su entorno")
+    Axe.PEUR -> tr("Sensible et facilement impacté par son environnement", "Sensitive and easily affected by the environment", "Sensibel und leicht von der Umgebung beeinflusst", "Sensible y fácilmente afectado por su entorno")
     Axe.ATTACHEMENT -> tr("Très attaché, difficile à détacher", "Very attached, finds it hard to be apart", "Sehr anhänglich, tut sich schwer mit Trennungen", "Muy apegado, le cuesta separarse")
     Axe.IMPULSIVITE -> tr("Monte vite en excitation", "Gets excited quickly", "Gerät schnell in Erregung", "Se excita rápidamente")
     Axe.REACTIVITE -> tr("Réagit rapidement aux stimuli", "Reacts quickly to stimuli", "Reagiert schnell auf Reize", "Reacciona rápidamente a los estímulos")
 }
 
 fun strIntentionChien(axe: Axe) = when (axe) {
-    Axe.PEUR -> tr("Il essaie surtout de gérer ce qui lui fait peur.", "He is mainly trying to manage what frightens him.", "Er versucht vor allem, mit dem umzugehen, was ihm Angst macht.", "Sobre todo intenta manejar lo que le da miedo.")
-    Axe.ATTACHEMENT -> tr("Il cherche à rester en sécurité avec vous.", "He is looking to stay safe with you.", "Er sucht bei Ihnen Sicherheit.", "Busca sentirse seguro contigo.")
-    Axe.IMPULSIVITE -> tr("Il tente de gérer son excitation.", "He is trying to manage his excitement.", "Er versucht, mit seiner Erregung umzugehen.", "Intenta manejar su excitación.")
-    Axe.REACTIVITE -> tr("Il essaie de répondre à un environnement trop intense.", "He is trying to cope with an environment that is too intense.", "Er versucht, mit einer zu intensiven Umgebung zurechtzukommen.", "Intenta responder a un entorno demasiado intenso.")
+    Axe.PEUR -> tr("Il essaie surtout de gérer ce qui lui fait peur.", "They are mainly trying to manage what frightens them.", "Ihr Hund versucht vor allem, mit dem umzugehen, was Angst macht.", "Sobre todo intenta manejar lo que le da miedo.")
+    Axe.ATTACHEMENT -> tr("Il cherche à rester en sécurité avec vous.", "They are looking to stay safe with you.", "Ihr Hund sucht bei Ihnen Sicherheit.", "Busca sentirse seguro contigo.")
+    Axe.IMPULSIVITE -> tr("Il tente de gérer son excitation.", "They are trying to manage their excitement.", "Ihr Hund versucht, mit der eigenen Erregung umzugehen.", "Intenta manejar su excitación.")
+    Axe.REACTIVITE -> tr("Il essaie de répondre à un environnement trop intense.", "They are trying to cope with an environment that is too intense.", "Ihr Hund versucht, mit einer zu intensiven Umgebung zurechtzukommen.", "Intenta responder a un entorno demasiado intenso.")
 }
 
 fun strBesoinPrincipal(axe: Axe) = when (axe) {
@@ -482,12 +520,12 @@ fun strBesoinPrincipal(axe: Axe) = when (axe) {
     Axe.REACTIVITE -> tr("Besoin principal : retrouver du calme.", "Main need: to find calm again.", "Hauptbedürfnis: wieder zur Ruhe finden.", "Necesidad principal: recuperar la calma.")
 }
 
-fun strPhraseFin(nom: String) = tr("Chaque chien est unique. Ce bilan est indicatif : il donne des repères pour $nom, mais l'observation du quotidien reste essentielle. Il ne remplace ni un vétérinaire, ni un professionnel du comportement.", "Every dog is unique. This assessment is indicative: it offers pointers for $nom, but daily observation remains essential. It does not replace a vet or a behavior professional.", "Jeder Hund ist einzigartig. Diese Einschätzung ist nur ein Anhaltspunkt: Sie gibt Orientierung für $nom, doch die Beobachtung im Alltag bleibt unerlässlich. Sie ersetzt weder einen Tierarzt noch eine Fachperson für Verhalten.", "Cada perro es único. Esta evaluación es orientativa: ofrece pautas para $nom, pero la observación del día a día sigue siendo esencial. No sustituye a un veterinario ni a un especialista en comportamiento animal.")
+fun strPhraseFin(nom: String) = tr("Chaque chien est unique. Ce bilan est indicatif : il donne des repères pour $nom, mais l'observation du quotidien reste essentielle. Il ne remplace ni un vétérinaire, ni un professionnel du comportement.", "Every dog is unique. This assessment is for guidance only: it offers pointers for $nom, but daily observation remains essential. It does not replace a vet or a dog behavior consultant.", "Jeder Hund ist einzigartig. Diese Einschätzung dient nur zur Orientierung: $nom im Alltag zu beobachten bleibt unerlässlich. Sie ersetzt weder einen Tierarzt noch eine Fachperson für Hundeverhalten.", "Cada perro es único. Esta evaluación es orientativa: ofrece pautas para $nom, pero la observación del día a día sigue siendo esencial. No sustituye a un veterinario ni a un especialista en comportamiento animal.")
 
 fun strTexteVigilance(niveau: NiveauVigilance, nom: String) = when (niveau) {
-    NiveauVigilance.FAIBLE -> tr("Pour l'instant, rien ne ressort comme particulièrement préoccupant pour $nom.", "For now, nothing stands out as particularly concerning for $nom.", "Im Moment deutet nichts auf etwas besonders Besorgniserregendes bei $nom hin.", "Por ahora, nada destaca como especialmente preocupante en $nom.")
-    NiveauVigilance.MODEREE -> tr("Quelques éléments méritent une attention particulière pour $nom.", "A few points deserve particular attention for $nom.", "Einige Punkte verdienen bei $nom besondere Aufmerksamkeit.", "Algunos aspectos merecen una atención especial en el caso de $nom.")
-    NiveauVigilance.ELEVEE -> tr("Certaines réponses invitent à ne pas laisser la situation s'installer seule pour $nom.", "Some answers suggest that $nom's situation should not be left to evolve on its own.", "Einige Antworten legen nahe, die Situation bei $nom nicht einfach sich selbst zu überlassen.", "Algunas respuestas invitan a no dejar que la situación de $nom se instale por sí sola.")
+    NiveauVigilance.FAIBLE -> tr("Pour l'instant, rien ne ressort comme particulièrement préoccupant pour $nom.", "For now, nothing stands out as particularly concerning for $nom.", "$nom: Im Moment deutet nichts auf etwas besonders Besorgniserregendes hin.", "Por ahora, nada destaca como especialmente preocupante en $nom.")
+    NiveauVigilance.MODEREE -> tr("Quelques éléments méritent une attention particulière pour $nom.", "A few points deserve particular attention for $nom.", "$nom: Einige Punkte verdienen besondere Aufmerksamkeit.", "Algunos aspectos merecen una atención especial en el caso de $nom.")
+    NiveauVigilance.ELEVEE -> tr("Certaines réponses invitent à ne pas laisser la situation s'installer seule pour $nom.", "Some answers suggest that $nom's situation should not be left to evolve on its own.", "$nom: Einige Antworten legen nahe, die Situation nicht einfach sich selbst zu überlassen.", "Algunas respuestas invitan a no dejar que la situación de $nom se instale por sí sola.")
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -531,13 +569,13 @@ fun strOnboardingSlides(): List<OnboardingSlide> {
             OnboardingSlide(
                 kicker = "Welcome",
                 titre = "Understanding My Dog",
-                description = "This app helps you decode your dog's behavior and get concrete advice tailored to his unique profile.",
+                description = "This app helps you decode your dog's behavior and get concrete advice tailored to their unique profile.",
                 illustrationType = IllustrationType.CHIEN_ASSIS
             ),
             OnboardingSlide(
                 kicker = "How it works",
                 titre = "",
-                description = "In just a few minutes, you explore the four axes that shape your dog's everyday behavior.",
+                description = "In just a few minutes, you explore the four dimensions that shape your dog's everyday behavior.",
                 illustrationType = IllustrationType.QUATRE_AXES,
                 features = listOf<Pair<ImageVector, String>>(
                     Icons.Rounded.Psychology to "Emotional sensitivity",
@@ -562,13 +600,13 @@ fun strOnboardingSlides(): List<OnboardingSlide> {
             OnboardingSlide(
                 kicker = "Willkommen",
                 titre = "Meinen Hund verstehen",
-                description = "Diese App hilft Ihnen, das Verhalten Ihres Hundes zu entschlüsseln und konkrete Ansätze zu erhalten, die zu seinem einzigartigen Profil passen.",
+                description = "Diese App hilft Ihnen, das Verhalten Ihres Hundes zu entschlüsseln und konkrete Ansätze zu erhalten, die zum einzigartigen Profil Ihres Hundes passen.",
                 illustrationType = IllustrationType.CHIEN_ASSIS
             ),
             OnboardingSlide(
-                kicker = "So funktioniert’s",
+                kicker = "So funktioniert es",
                 titre = "",
-                description = "In wenigen Minuten erkunden Sie die vier Achsen, die das Verhalten Ihres Hundes im Alltag prägen.",
+                description = "In wenigen Minuten erkunden Sie die vier Bereiche, die das Verhalten Ihres Hundes im Alltag prägen.",
                 illustrationType = IllustrationType.QUATRE_AXES,
                 features = listOf<Pair<ImageVector, String>>(
                     Icons.Rounded.Psychology to "Emotionale Sensibilität",
@@ -593,13 +631,13 @@ fun strOnboardingSlides(): List<OnboardingSlide> {
             OnboardingSlide(
                 kicker = "Te damos la bienvenida",
                 titre = "Comprender a mi perro",
-                description = "Esta aplicación te ayuda a descifrar el comportamiento de tu perro y a obtener pistas concretas adaptadas a su perfil único.",
+                description = "Esta aplicación te ayuda a descifrar el comportamiento de tu perro y a obtener consejos concretos adaptados a su perfil único.",
                 illustrationType = IllustrationType.CHIEN_ASSIS
             ),
             OnboardingSlide(
                 kicker = "Cómo funciona",
                 titre = "",
-                description = "En pocos minutos, exploras los cuatro ejes que dan forma al comportamiento de tu perro en el día a día.",
+                description = "En pocos minutos, exploras las cuatro dimensiones que dan forma al comportamiento de tu perro en el día a día.",
                 illustrationType = IllustrationType.QUATRE_AXES,
                 features = listOf<Pair<ImageVector, String>>(
                     Icons.Rounded.Psychology to "Sensibilidad emocional",
@@ -679,7 +717,7 @@ fun phraseHumaineCoherente(analyse: ResultatAnalyse, nom: String): String {
     return tr(
         "Le profil émotionnel de $nom paraît plutôt équilibré, mais certains signes relevés dans les réponses méritent une attention particulière.",
         "$nom's emotional profile looks fairly balanced, but some signs noted in the answers deserve particular attention.",
-        "Das emotionale Profil von $nom wirkt recht ausgeglichen, doch einige Anzeichen in den Antworten verdienen besondere Aufmerksamkeit.",
+        "Das emotionale Profil ($nom) wirkt recht ausgeglichen, doch einige Anzeichen in den Antworten verdienen besondere Aufmerksamkeit.",
         "El perfil emocional de $nom parece bastante equilibrado, pero algunas señales observadas en las respuestas merecen una atención especial."
     )
 }

@@ -125,7 +125,8 @@ data class ResultatAnalyse(
 
     // ── NOUVEAU : Origines possibles ──────────────────────────────────────────
     val originesPossibles: String = "",
-    val lieuResidence: Int? = null
+    val lieuResidence: Int? = null,
+    val hypotheseCle: String = ""
 )
 
 data class SavedQuestionnaireState(
@@ -147,73 +148,36 @@ data class QuestionnaireUiState(
 
 fun niveauPourcentage(pourcentage: Int): String {
     return when {
-        pourcentage <= 30 -> "faible"
-        pourcentage <= 60 -> "modéré"
-        else -> "élevé"
+        pourcentage <= 30 -> tr("faible", "low", "gering", "bajo")
+        pourcentage <= 60 -> tr("modéré", "moderate", "mittel", "moderado")
+        else -> tr("élevé", "high", "hoch", "alto")
     }
 }
 
 fun nomChienAffiche(nom: String): String =
     nom.trim().ifBlank { tr("votre chien", "your dog", "Ihr Hund", "tu perro") }
 
-fun texteVigilance(niveau: NiveauVigilance, nomChien: String = ""): String {
-    val nom = nomChienAffiche(nomChien)
-    return when (niveau) {
-        NiveauVigilance.FAIBLE ->
-            "Pour l'instant, rien ne ressort comme particulièrement préoccupant pour $nom."
-        NiveauVigilance.MODEREE ->
-            "Quelques éléments méritent une attention particulière pour $nom."
-        NiveauVigilance.ELEVEE ->
-            "Certaines réponses invitent à ne pas laisser la situation s'installer seule pour $nom."
-    }
-}
+fun texteVigilance(niveau: NiveauVigilance, nomChien: String = ""): String =
+    strTexteVigilance(niveau, nomChienAffiche(nomChien))
 
-fun texteNiveauSituation(niveau: NiveauSituation): String {
-    return when (niveau) {
-        NiveauSituation.STABLE -> "Stable"
-        NiveauSituation.A_TRAVAILLER -> "À travailler"
-        NiveauSituation.SENSIBLE -> "Sensible"
-    }
-}
+fun texteNiveauSituation(niveau: NiveauSituation): String = strNiveauSituation(niveau)
 
-fun textePrioriteAction(priorite: PrioriteAction): String {
-    return when (priorite) {
-        PrioriteAction.FAIBLE -> "Faible"
-        PrioriteAction.MODEREE -> "Modérée"
-        PrioriteAction.ELEVEE -> "Élevée"
-        PrioriteAction.URGENTE -> "Urgente"
-    }
-}
+fun textePrioriteAction(priorite: PrioriteAction): String = strPrioriteAction(priorite)
 
-fun libelleAxe(axe: Axe): String = when (axe) {
-    Axe.PEUR -> "Sensibilité"
-    Axe.ATTACHEMENT -> "Attachement"
-    Axe.IMPULSIVITE -> "Impulsivité"
-    Axe.REACTIVITE -> "Réactivité"
-}
+fun libelleAxe(axe: Axe): String = strLibelleAxe(axe)
 
-fun resumeEmotionnel(axe: Axe): String = when (axe) {
-    Axe.PEUR -> "Sensible et facilement impacté par son environnement"
-    Axe.ATTACHEMENT -> "Très attaché, difficile à détacher"
-    Axe.IMPULSIVITE -> "Monte vite en excitation"
-    Axe.REACTIVITE -> "Réagit rapidement aux stimuli"
-}
+fun resumeEmotionnel(axe: Axe): String = strResumeEmotionnel(axe)
 
-fun intentionChien(axe: Axe): String = when (axe) {
-    Axe.PEUR -> "Il essaie surtout de gérer ce qui lui fait peur."
-    Axe.ATTACHEMENT -> "Il cherche à rester en sécurité avec vous."
-    Axe.IMPULSIVITE -> "Il tente de gérer son excitation."
-    Axe.REACTIVITE -> "Il essaie de répondre à un environnement trop intense."
-}
+fun intentionChien(axe: Axe): String = strIntentionChien(axe)
 
-fun besoinPrincipal(axe: Axe): String = when (axe) {
-    Axe.PEUR -> "Besoin principal : se sentir en sécurité."
-    Axe.ATTACHEMENT -> "Besoin principal : gagner en autonomie."
-    Axe.IMPULSIVITE -> "Besoin principal : apprendre à redescendre."
-    Axe.REACTIVITE -> "Besoin principal : retrouver du calme."
-}
+fun besoinPrincipal(axe: Axe): String = strBesoinPrincipal(axe)
 
 fun phraseFin(nomChien: String = ""): String {
     val nom = nomChienAffiche(nomChien)
-    return "Chaque chien est unique. Ce bilan donne des repères pour $nom, mais l'observation du quotidien reste essentielle."
+    return tr(
+        "Chaque chien est unique. Ce bilan donne des repères pour $nom, mais l'observation du quotidien reste essentielle.",
+        "Every dog is unique. This assessment offers pointers for $nom, but daily observation remains essential.",
+        "Jeder Hund ist einzigartig. Diese Einschätzung gibt Orientierung: $nom im Alltag zu beobachten bleibt unerlässlich.",
+        "Cada perro es único. Esta evaluación ofrece pautas para $nom, pero la observación del día a día sigue siendo esencial."
+    )
 }

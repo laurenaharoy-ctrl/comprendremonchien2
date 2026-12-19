@@ -66,6 +66,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import java.util.Locale
 
 // ═══════════════════════════════════════════════════════════
 // TOP BAR AVEC ACTIONS
@@ -113,6 +114,29 @@ data class CategorieSignalement(
     val icon: ImageVector
 )
 
+/**
+ * Libellé (traduit) de l'écran concerné par un signalement, à présélectionner parmi
+ * les puces de strEcransFeedback() : Accueil, Introduction, Questionnaire, Résultat,
+ * Dictionnaire, Alimentation, Historique, Général / Autre.
+ * Accepte le libellé déjà traduit ou l'ancien identifiant de stockage
+ * (« resultat », « dictionnaire_detail:… », …) ; tout le reste retombe sur la
+ * dernière puce (« Général / Autre »).
+ */
+fun libelleEcranFeedbackDepuisId(ecranActuel: String, ecrans: List<String>): String {
+    if (ecranActuel in ecrans) return ecranActuel
+    val index = when {
+        ecranActuel == "accueil" -> 0
+        ecranActuel == "onboarding" || ecranActuel == "introduction" -> 1
+        ecranActuel == "questionnaire" || ecranActuel == "chargement" -> 2
+        ecranActuel == "resultat" -> 3
+        ecranActuel == "dictionnaire" || ecranActuel.startsWith("dictionnaire_detail") -> 4
+        ecranActuel == "alimentation" -> 5
+        ecranActuel.startsWith("historique") || ecranActuel == "comparaison" -> 6
+        else -> ecrans.lastIndex
+    }
+    return ecrans.getOrElse(index) { ecrans.last() }
+}
+
 @Composable
 fun FeedbackScreen(
     modifier: Modifier = Modifier,
@@ -124,7 +148,11 @@ fun FeedbackScreen(
     val ecrans = strEcransFeedback()
 
     var categorieSelectionnee by remember { mutableStateOf<CategorieSignalement?>(null) }
-    var ecranSelectionne by remember { mutableStateOf(ecranActuel.ifBlank { ecrans.last() }) }
+    // Présélectionne la puce de l'écran d'où vient le signalement (libellé traduit,
+    // ou identifiant de stockage par rétrocompatibilité) ; « Général / Autre » sinon.
+    var ecranSelectionne by remember(ecranActuel) {
+        mutableStateOf(libelleEcranFeedbackDepuisId(ecranActuel, ecrans))
+    }
     var message by remember { mutableStateOf("") }
     var envoye by remember { mutableStateOf(false) }
 
@@ -364,11 +392,15 @@ fun FeedbackScreen(
 
                 if (!peutEnvoyer) {
                     Text(
+                        // Capitalisée : quand seule la description manque, la phrase
+                        // commencerait sinon par une minuscule (« rédigez un message… »).
                         buildString {
                             if (categorieSelectionnee == null) append(strFeedbackHintCategorie())
                             if (categorieSelectionnee == null && message.trim().length < 10) append(strFeedbackHintEt())
                             if (message.trim().length < 10) append(strFeedbackHintMessage())
                             append(strFeedbackHintPour())
+                        }.replaceFirstChar {
+                            if (it.isLowerCase()) it.titlecase(Locale.ROOT) else it.toString()
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -524,7 +556,18 @@ fun BilanHistoriqueItem(
         AlertDialog(
             onDismissRequest = { showConfirm = false },
             title = { Text(strHistoriqueSupprimerTitre()) },
-            text = { Text(strHistoriqueSupprimerTexte(bilan.nomChien, bilan.date)) },
+            text = {
+                Text(
+                    // Repli reformulé pour décliner correctement en allemand
+                    // (« Ihres Hundes » et non « von Ihr Hund »).
+                    if (estNomRepliHistorique(bilan.nomChien)) tr(
+                        "Le bilan de votre chien du ${bilan.dateAffichee()} sera supprimé définitivement.",
+                        "Your dog's assessment on ${bilan.dateAffichee()} will be permanently deleted.",
+                        "Die Einschätzung Ihres Hundes vom ${bilan.dateAffichee()} wird endgültig gelöscht.",
+                        "La evaluación de tu perro del ${bilan.dateAffichee()} se eliminará definitivamente."
+                    ) else strHistoriqueSupprimerTexte(bilan.nomAfficheHistorique(), bilan.dateAffichee())
+                )
+            },
             confirmButton = {
                 Button(
                     onClick = { onSupprimer(); showConfirm = false },
@@ -564,9 +607,9 @@ fun BilanHistoriqueItem(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(bilan.nomChien, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                    Text(bilan.nomAfficheHistorique(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     Spacer(modifier = Modifier.height(2.dp))
-                    Text(bilan.date, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(bilan.dateAffichee(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     if (bilan.aDejaMordu) {
@@ -582,7 +625,7 @@ fun BilanHistoriqueItem(
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(modifier = Modifier.clip(RoundedCornerShape(999.dp)).background(if (isSystemInDarkTheme()) Color(0xFF342923) else Color(0xFFF0E5DC)).padding(horizontal = 10.dp, vertical = 5.dp)) {
-                    Text(bilan.profilType, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(bilan.profilTypeAffiche(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Box(modifier = Modifier.clip(RoundedCornerShape(999.dp)).background(couleurPriorite.copy(alpha = 0.12f)).padding(horizontal = 10.dp, vertical = 5.dp)) {
                     Text(strPrioriteAction(priorite), style = MaterialTheme.typography.labelSmall, color = couleurPriorite, fontWeight = FontWeight.SemiBold)
@@ -666,16 +709,16 @@ fun HistoriqueDetailScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            if (bilan.aDejaMordu) AlerteMorsureCard(bilan.nomChien)
+            if (bilan.aDejaMordu) AlerteMorsureCard(bilan.nomAfficheHistorique())
 
             PremiumCard(centered = true) {
                 EditorialKicker(strHistoriqueDetailKicker(), centered = true)
                 Spacer(modifier = Modifier.height(10.dp))
-                Text(bilan.nomChien, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+                Text(bilan.nomAfficheHistorique(), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
                 Spacer(modifier = Modifier.height(6.dp))
-                Text(bilan.date, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                Text(bilan.dateAffichee(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 Spacer(modifier = Modifier.height(10.dp))
-                AccentChip(bilan.profilType)
+                AccentChip(bilan.profilTypeAffiche())
             }
 
             PremiumCard(centered = true) {
@@ -710,13 +753,13 @@ fun HistoriqueDetailScreen(
             PremiumCard(centered = true) {
                 EditorialKicker(strHistoriqueLecture(), centered = true)
                 Spacer(modifier = Modifier.height(10.dp))
-                Text(bilan.hypothesePrincipale, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+                Text(bilan.hypotheseAffichee(), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
             }
 
             PremiumCard(centered = true) {
                 EditorialKicker(strHistoriquePiste(), centered = true)
                 Spacer(modifier = Modifier.height(10.dp))
-                Text(bilan.conseilPrincipal, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface)
+                Text(bilan.conseilAffiche(), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface)
             }
 
             PremiumCard(centered = true) {

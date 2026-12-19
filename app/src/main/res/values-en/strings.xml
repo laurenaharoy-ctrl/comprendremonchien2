@@ -36,7 +36,7 @@
     <string name="screen_alimentation">Feeding</string>
     <string name="screen_signalement">Report</string>
     <string name="screen_historique">Assessment history</string>
-    <string name="screen_detail_bilan">Assessment detail</string>
+    <string name="screen_detail_bilan">Assessment details</string>
     <string name="screen_parametres">Settings</string>
 
     <!-- Home -->
@@ -87,7 +87,7 @@
     <string name="resultat_quand_aide">When to seek help</string>
     <string name="resultat_morsure_pro">A bite has been reported — professional support is recommended.</string>
     <string name="resultat_important">Important</string>
-    <string name="resultat_disclaimer">This assessment is indicative. It does not replace a vet or a behavior professional.</string>
+    <string name="resultat_disclaimer">This assessment is for guidance only. It does not replace a vet or a dog behavior consultant.</string>
     <string name="resultat_aller_plus_loin">Going further with %1$s</string>
     <string name="resultat_fiches_comportementales">Behavior guides</string>
     <string name="resultat_reperes_alimentation">Feeding guidelines</string>
@@ -101,7 +101,7 @@
     <!-- Bite warning -->
     <string name="morsure_titre">WARNING — BITE REPORTED</string>
     <string name="morsure_texte">There has already been a bite involving %1$s. This situation should not be taken lightly.</string>
-    <string name="morsure_conseil">Support from a behavior professional is strongly recommended.</string>
+    <string name="morsure_conseil">Support from a dog behavior consultant is strongly recommended.</string>
 
     <!-- Behavior dictionary -->
     <string name="dico_titre">Behavior dictionary</string>
@@ -160,7 +160,7 @@
     <string name="historique_lecture">Main reading</string>
     <string name="historique_piste">First concrete step</string>
     <string name="historique_rappel_kicker">Reminder</string>
-    <string name="historique_rappel_texte">This assessment is an indicative record. Your dog\'s situation may have changed since then.</string>
+    <string name="historique_rappel_texte">This saved assessment is for guidance only. Your dog\'s situation may have changed since then.</string>
 
     <!-- Feedback -->
     <string name="feedback_kicker">Report</string>
@@ -201,14 +201,14 @@
     <string name="partage_attachement">Attachment: %1$s</string>
     <string name="partage_impulsivite">Impulsivity: %1$s</string>
     <string name="partage_reactivite">Reactivity: %1$s</string>
-    <string name="partage_indicatif">⚠️ Indicative assessment</string>
+    <string name="partage_indicatif">⚠️ Assessment for guidance only</string>
 
     <!-- PDF -->
     <string name="pdf_bilan_emotionnel">Emotional assessment</string>
-    <string name="pdf_footer">Understanding My Dog  •  Indicative emotional assessment</string>
+    <string name="pdf_footer">Understanding My Dog  •  Emotional assessment for guidance only</string>
     <string name="pdf_page">Page %1$d / 4</string>
     <string name="pdf_4axes">The 4 dimensions</string>
-    <string name="pdf_hypothese">Possible reading</string>
+    <string name="pdf_hypothese">Working hypothesis</string>
     <string name="pdf_se_passe">What is probably happening</string>
     <string name="pdf_facteurs">Identified factors</string>
     <string name="pdf_aggravants">What may make things worse</string>
@@ -220,13 +220,13 @@
     <string name="pdf_a_retenir">Key takeaway</string>
     <string name="pdf_conclusion">Conclusion</string>
     <string name="pdf_conclusion_texte">The goal is not to label %1$s, but to help read the situation more clearly and move forward in a more suitable, concrete and reassuring way.</string>
-    <string name="pdf_disclaimer">This assessment is indicative. It does not replace the advice of a vet or an animal behavior professional. It can be used as a basis for discussion during a consultation.</string>
+    <string name="pdf_disclaimer">This assessment is for guidance only. It does not replace the advice of a vet or a dog behavior consultant. It can be used as a basis for discussion during a consultation.</string>
     <string name="pdf_genere_auto">Automatically generated document</string>
     <string name="pdf_retrouvez">Use the app to track your dog\'s progress.</string>
     <string name="pdf_acceder">Scan the QR code to open the app</string>
     <string name="pdf_morsure_texte">A bite was reported during this assessment. Professional support is recommended to evaluate the situation and make daily life safer.</string>
     <string name="pdf_en_un_coup">At a glance</string>
-    <string name="pdf_axe_principal">Main axis</string>
+    <string name="pdf_axe_principal">Main dimension</string>
     <string name="pdf_situation">Situation</string>
     <string name="pdf_besoin">Main need</string>
     <string name="pdf_aide">Support to consider</string>
@@ -238,7 +238,7 @@
     <string name="pdf_aide_educateur_besoin">Dog trainer if needed</string>
     <string name="pdf_recap_profil">%1$s primarily shows a %2$s profile.</string>
     <string name="pdf_recap_situation">Situation: %1$s.</string>
-    <string name="pdf_recap_axe">Main axis: %1$s.</string>
+    <string name="pdf_recap_axe">Main dimension: %1$s.</string>
 
     <!-- Priorities -->
     <string name="priorite_faible">Low</string>
@@ -249,13 +249,13 @@
     <!-- Axis levels -->
     <string name="niveau_peu_marque">Mild</string>
     <string name="niveau_a_surveiller">Worth watching</string>
-    <string name="niveau_marque">Marked</string>
-    <string name="niveau_tres_marque">Very marked</string>
+    <string name="niveau_marque">Pronounced</string>
+    <string name="niveau_tres_marque">Very pronounced</string>
 
     <!-- Situation levels -->
     <string name="situation_stable">Stable</string>
-    <string name="situation_a_travailler">To work on</string>
-    <string name="situation_sensible">Sensitive</string>
+    <string name="situation_a_travailler">Needs attention</string>
+    <string name="situation_sensible">Delicate</string>
 
     <!-- Axis labels -->
     <string name="axe_sensibilite">Sensitivity</string>
@@ -294,7 +294,7 @@
     <string name="signalement_autre_desc">Anything that doesn\'t fit the other categories.</string>
 
     <!-- History date -->
-    <string name="date_format_historique">MMMM dd, yyyy \'at\' HH:mm</string>
+    <string name="date_format_historique">MMMM d, yyyy \'at\' h:mm a</string>
 
     <!-- Shared content -->
     <string name="content_description_retour">Back</string>

@@ -14,7 +14,15 @@ class RappelWorker(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        val nomChien = inputData.getString("nom_chien") ?: nomChienAffiche("")
+        val nomBrut = inputData.getString("nom_chien")?.trim().orEmpty()
+        // Sans nom (ou avec l'ancien repli figé dans une autre langue), phrase
+        // reformulée : « Bei Ihrem Hund … » et non « Bei Ihr Hund … ».
+        val texte = if (estNomRepliHistorique(nomBrut)) tr(
+            "Beaucoup de choses peuvent avoir évolué pour votre chien 🐾",
+            "A lot may have changed for your dog 🐾",
+            "Bei Ihrem Hund kann sich viel verändert haben 🐾",
+            "Muchas cosas pueden haber cambiado para tu perro 🐾"
+        ) else strNotifTexte(nomBrut)
         val channelId = "rappel_bilan"
         val manager = applicationContext
             .getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -31,7 +39,7 @@ class RappelWorker(
         val notification = NotificationCompat.Builder(applicationContext, channelId)
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle(strNotifTitre())
-            .setContentText(strNotifTexte(nomChien))
+            .setContentText(texte)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
             .build()
