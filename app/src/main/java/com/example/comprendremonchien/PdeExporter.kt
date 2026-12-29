@@ -320,6 +320,20 @@ object PdfExporter {
             pager.groupe(strPdfAggravants(), analyse.facteursAggravants, spaceAfter = 10f)
             pager.groupe(strPdfProtecteurs(), analyse.facteursProtecteurs)
         }
+
+        // Encadré de la race (même contenu que dans l'appli)
+        val fiche = ficheRacePourNom(analyse.racePrecise)
+        val nomRace = analyse.racePrecise
+        if (fiche != null && !nomRace.isNullOrBlank()) {
+            val texteRace = makePaint(11f, COLOR_INK)
+            val adresse = fiche.url.removePrefix("https://").removePrefix("www.").trimEnd('/')
+            val bloc = titreFicheComportement() + "\n" + fiche.comportement + "\n\n" +
+                titreFicheSante() + "\n" + fiche.sante + "\n\n" +
+                titreFicheEsperance() + tr(" : ", ": ", ": ", ": ") + fiche.esperanceVie + "\n\n" +
+                tr("Fiche complète : ", "Full breed guide: ", "Ganzes Rasseporträt: ", "Ficha completa: ") + adresse
+            pager.sectionTitle(tr("Sa race : ", "Breed: ", "Rasse: ", "Su raza: ") + nomRace, keepWith = minOf(cardHeight(bloc, texteRace), 300f))
+            pager.card(bloc, COLOR_WHITE, COLOR_ACCENT, texteRace)
+        }
     }
 
     // ════════════════════════════════════════════════════════════
