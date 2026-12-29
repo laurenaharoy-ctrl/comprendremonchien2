@@ -745,7 +745,7 @@ object QuestionnaireEngine {
             prioriteAction = prioriteAction,
             prioriteImmediate = prioriteImmediate, explicationResultat = explicationResultat,
             facteursAggravants = facteursAggravants, facteursProtecteurs = facteursProtecteurs,
-            syntheseAvancee = syntheseAvancee, raceCategorie = raceCategorieTexte, racePrecise = null,
+            syntheseAvancee = syntheseAvancee, raceCategorie = raceCategorieTexte, racePrecise = racePreciseChoisie(reponsesChoix),
             originesPossibles = originesPossibles,
             lieuResidence = reponsesChoix["lieu_residence"]
         )
@@ -754,6 +754,7 @@ object QuestionnaireEngine {
     fun doitAfficherQuestion(questionId: String, reponsesChoix: Map<String, Int>): Boolean {
         return when (questionId) {
             "senior_desorientation", "senior_vocalise_nocturne" -> reponsesChoix["age"] == 3
+            in idsQuestionsRacePrecise -> reponsesChoix["race_categorie"] == idsQuestionsRacePrecise.indexOf(questionId)
             "cible_agression", "derniere_morsure", "frequence_morsure" -> reponsesChoix["a_deja_mordu"] == 1
             "lieu_residence" -> showConsultation()
             "proprete_type" -> reponsesChoix["proprete_maison"] != 0
@@ -769,6 +770,7 @@ object QuestionnaireEngine {
     fun titreSectionPourQuestion(questionId: String): String = strTitreSection(questionId)
 
     fun aideQuestion(questionId: String): String? = when (questionId) {
+        in idsQuestionsRacePrecise -> tr("Si sa race n'est pas dans la liste, choisissez « Autre race ».", "If the breed isn't in the list, choose \"Other breed\".", "Wenn die Rasse nicht in der Liste steht, wählen Sie „Andere Rasse“.", "Si su raza no está en la lista, elige «Otra raza».")
         "race_categorie" -> tr("Choisissez la famille qui ressemble le plus à votre chien. Pour un croisé, choisissez la dernière option.", "Choose the family that best matches your dog. For a mixed breed, choose the last option.", "Wählen Sie die Gruppe, die Ihrem Hund am ähnlichsten ist. Für einen Mischling wählen Sie die letzte Option.", "Elige el grupo que más se parezca a tu perro. Si es mestizo, elige la última opción.")
         "sterilise" -> tr("La stérilisation influence certains comportements comme la réactivité ou les tensions entre chiens.", "Neutering/spaying influences certain behaviors such as reactivity or tensions between dogs.", "Die Kastration beeinflusst manche Verhaltensweisen wie die Reaktivität oder Spannungen zwischen Hunden.", "La esterilización influye en algunos comportamientos, como la reactividad o las tensiones entre perros.")
         "senior_desorientation" -> tr("Par exemple, il semble perdu près de sa gamelle, d'une porte familière ou de son couchage habituel.", "For example, they seem lost near their bowl, a familiar door or their usual resting spot.", "Zum Beispiel wirkt Ihr Hund verloren in der Nähe des Napfes, einer vertrauten Tür oder des gewohnten Liegeplatzes.", "Por ejemplo, parece perdido cerca de su comedero, de una puerta conocida o de su cama de siempre.")
@@ -805,6 +807,12 @@ fun questionsApplication(): List<Question> {
                     "Toy & companion breeds", "Hunting & tracking dogs", "Mixed breed / unknown breed"),
                 listOf("Hüte- und Hirtenhunde", "Retriever & Spaniel", "Terrier", "Molosser & Doggen", "Nordische & ursprüngliche Hunde", "Windhunde & Rennhunde", "Klein- & Gesellschaftshunde", "Jagd- & Spürhunde", "Mischling / Rasse unbekannt"),
                 listOf("Perros de pastoreo", "Retrievers y spaniels", "Terriers", "Molosos y dogos", "Perros nórdicos y primitivos", "Lebreles y perros de carrera", "Razas pequeñas y de compañía", "Perros de caza y rastreo", "Mestizo / raza desconocida"))),
+
+        *idsQuestionsRacePrecise.mapIndexed { famille, id ->
+            QuestionChoix(id,
+                tr("Quelle est sa race ?", "What breed is your dog?", "Welche Rasse hat Ihr Hund?", "¿De qué raza es tu perro?"),
+                optionsRacePrecise(famille))
+        }.toTypedArray(),
 
         QuestionChoix("age",
             tr("Quel âge a votre chien ?", "How old is your dog?", "Wie alt ist Ihr Hund?", "¿Qué edad tiene tu perro?"),

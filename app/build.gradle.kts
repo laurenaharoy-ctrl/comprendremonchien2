@@ -14,8 +14,8 @@ android {
         applicationId = "com.laurena.comprendremonchien"
         minSdk = 28
         targetSdk = 36
-        versionCode = 18
-        versionName = "1.8.3"
+        versionCode = 19
+        versionName = "1.9.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

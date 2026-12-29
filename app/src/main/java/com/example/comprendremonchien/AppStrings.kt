@@ -411,7 +411,7 @@ fun strLibelleAxe(axe: Axe) = when (axe) {
 
 fun strTitreSection(questionId: String) = when (questionId) {
     "nom_chien", "age", "sterilise", "senior_desorientation", "senior_vocalise_nocturne" -> tr("Informations générales", "General information", "Allgemeine Angaben", "Información general")
-    "race_categorie" -> tr("Votre chien", "Your dog", "Ihr Hund", "Tu perro")
+    "race_categorie", in idsQuestionsRacePrecise -> tr("Votre chien", "Your dog", "Ihr Hund", "Tu perro")
     "adaptation_changements", "comportement_exterieur", "reaction_peur" ->
         tr("Sensibilité et peur", "Sensitivity and fear", "Sensibilität und Angst", "Sensibilidad y miedo")
     "vecu_absence", "suit_partout", "autre_personne_apaise",
