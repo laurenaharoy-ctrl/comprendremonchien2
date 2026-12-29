@@ -325,14 +325,29 @@ object PdfExporter {
         val fiche = ficheRacePourNom(analyse.racePrecise)
         val nomRace = analyse.racePrecise
         if (fiche != null && !nomRace.isNullOrBlank()) {
-            val texteRace = makePaint(11f, COLOR_INK)
+            val titrePaint = makePaint(11f, COLOR_PRIMARY, bold = true)
+            val textePaint = makePaint(11f, COLOR_INK)
             val adresse = fiche.url.removePrefix("https://").removePrefix("www.").trimEnd('/')
-            val bloc = titreFicheComportement() + "\n" + fiche.comportement + "\n\n" +
-                titreFicheSante() + "\n" + fiche.sante + "\n\n" +
-                titreFicheEsperance() + tr(" : ", ": ", ": ", ": ") + fiche.esperanceVie + "\n\n" +
-                tr("Fiche complète : ", "Full breed guide: ", "Ganzes Rasseporträt: ", "Ficha completa: ") + adresse
-            pager.sectionTitle(tr("Sa race : ", "Breed: ", "Rasse: ", "Su raza: ") + nomRace, keepWith = minOf(cardHeight(bloc, texteRace), 300f))
-            pager.card(bloc, COLOR_WHITE, COLOR_ACCENT, texteRace)
+            val parties = listOf(
+                titreFicheComportement() to fiche.comportement,
+                titreFicheSante() to fiche.sante,
+                titreFicheEsperance() to fiche.esperanceVie,
+                tr("Fiche complète", "Full breed guide", "Ganzes Rasseporträt", "Ficha completa") to adresse
+            )
+            val largeur = (CONTENT_W - 32f).toInt()
+            val hauteur = parties.sumOf { (t, x) -> (measureStaticTextHeight(t, largeur, titrePaint) + 4f + measureStaticTextHeight(x, largeur, textePaint)).toDouble() }.toFloat() +
+                14f * (parties.size - 1) + 32f
+            pager.sectionTitle(tr("Sa race : ", "Breed: ", "Rasse: ", "Su raza: ") + nomRace, keepWith = minOf(hauteur, 300f))
+            pager.ensure(hauteur)
+            drawCard(pager.canvas, MARGIN, pager.y, PAGE_W - MARGIN, pager.y + hauteur, COLOR_WHITE, COLOR_ACCENT, 14f)
+            var yTexte = pager.y + 16f
+            parties.forEach { (t, x) ->
+                drawStaticText(pager.canvas, t, MARGIN + 16f, yTexte, largeur, titrePaint)
+                yTexte += measureStaticTextHeight(t, largeur, titrePaint) + 4f
+                drawStaticText(pager.canvas, x, MARGIN + 16f, yTexte, largeur, textePaint)
+                yTexte += measureStaticTextHeight(x, largeur, textePaint) + 14f
+            }
+            pager.y += hauteur + 24f
         }
     }
 
